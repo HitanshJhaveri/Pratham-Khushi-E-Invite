@@ -2145,7 +2145,9 @@
                   <button type="button" class="rsvp-btn rsvp-btn-primary" id="confirmRsvpBtn">
                     <span>Confirm RSVP</span>
                   </button>
-                  <button type="button" class="rsvp-btn rsvp-btn-secondary" id="saveCalendarBtn">
+                  <a class="rsvp-btn rsvp-btn-secondary" id="saveCalendarBtn"
+                     href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PRATHAM+%26+KHUSHI+Wedding+Celebrations&amp;dates=20270226T083000Z%2F20270227T173000Z&amp;ctz=Asia%2FKolkata&amp;location=Sterling+Ooty+Fern+Hill%2C+Ooty&amp;details=26th+Feb+2027%3A+The+Grand+Gala+%28Carnival%29+2%3A00+PM+%26+The+Melody+of+Love+%28Sangeet%29+6%3A30+PM.+27th+Feb+2027%3A+The+Mama%27s+Blessing+%28Myra%29+9%3A30+AM%2C+Band+Baaja+Baarat+2%3A30+PM%2C+The+Eternal+Exchange+%28Varmala%29+5%3A30+PM%2C+Samdhi+Milan+6%3A00+PM%2C+7+Vachan+%28Phera%29+6%3A30+PM+onwards."
+                     target="_blank" rel="noopener noreferrer">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                       <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -2153,7 +2155,7 @@
                       <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
                     <span>Save to Calendar</span>
-                  </button>
+                  </a>
                   <a class="rsvp-btn rsvp-btn-secondary" id="getLocationBtn" href="https://www.google.com/maps/search/?api=1&query=Sterling+Ooty+Fern+Hill+Ooty" target="_blank" rel="noopener noreferrer">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -2558,40 +2560,6 @@
         showRsvpFeedback('Thank you, ' + cleaned + '! Your RSVP is noted.');
       }
 
-      function handleSaveCalendar() {
-        const icsLines = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//PRATHAM & KHUSHI Wedding//EN',
-          'CALSCALE:GREGORIAN',
-          'METHOD:PUBLISH',
-          'BEGIN:VEVENT',
-          'UID:pratham-khushi-wedding-2027@kpwedding',
-          'DTSTAMP:20261212T120000Z',
-          'DTSTART:20270226T083000Z',
-          'DTEND:20270227T173000Z',
-          'SUMMARY:PRATHAM & KHUSHI Wedding Celebrations',
-          'LOCATION:Sterling Ooty Fern Hill, Ooty',
-          'DESCRIPTION:26th Feb 2027: The Grand Gala (Carnival) 2:00 PM & The Melody of Love (Sangeet) 6:30 PM. 27th Feb 2027: The Mama\'s Blessing (Myra) 9:30 AM, Band Baaja Baarat 2:30 PM, The Eternal Exchange (Varmala) 5:30 PM, Samdhi Milan 6:00 PM, 7 Vachan (Phera) 6:30 PM onwards.',
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-        try {
-          const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'PRATHAM_and_KHUSHI_Wedding.ics';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-          showRsvpFeedback('Wedding calendar invite downloaded.');
-        } catch (err) {
-          showRsvpFeedback('26th & 27th Feb 2027 — Sterling Ooty Fern Hill.');
-        }
-      }
-
       if (rsvpNameInput) {
         rsvpNameInput.addEventListener('focus', function () {
           isRsvpFocused = true;
@@ -2617,10 +2585,7 @@
       }
 
       if (saveCalendarBtn) {
-        saveCalendarBtn.addEventListener('click', function () {
-          pauseAutoScroll();
-          handleSaveCalendar();
-        });
+        saveCalendarBtn.addEventListener('click', pauseAutoScroll);
       }
 
       scrollContainer.addEventListener('scroll', updateSlideVisibility, { passive: true });
