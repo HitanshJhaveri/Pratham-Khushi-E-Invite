@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PRATHAM &amp; KHUSHI — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #14110f;
+      --ivory: #faf7f2;
+      --gold: #c6a468;
+
+      --ink-forest: #233318;
+      --ink-olive: #384b22;
+      --ink-body: #30382a;
+      --ink-gold: #745622;
+
+      --ink-carnival-primary: #36283e;
+      --ink-carnival-accent: #7d3e56;
+      --ink-carnival-body: #42384b;
+
+      --ink-sangeet-primary: #5b121e;
+      --ink-sangeet-gold: #825c1c;
+      --ink-sangeet-body: #3d201c;
+
+      --ink-royal-primary: #661834;
+      --ink-royal-gold: #7a531a;
+      --ink-royal-body: #34292d;
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --gate-duration: 4200ms;
+      --gate-ease: cubic-bezier(0.25, 0.46, 0.35, 1);
+      --frame-h: 100vh;
+      --frame-w: 100vw;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-stage);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .viewport-shell {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(198, 164, 104, 0.08), transparent 60%),
+        var(--bg-stage);
+    }
+
+    .invite-frame {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--ivory);
+      isolation: isolate;
+    }
+
+    @media (min-width: 520px) {
+      :root {
+        --frame-h: min(764px, calc(100vh - 40px));
+        --frame-w: min(430px, calc((100vh - 40px) * 9 / 16));
+      }
+      .viewport-shell {
+        padding: 20px;
+      }
+      .invite-frame {
+        margin: auto;
+        width: min(430px, calc((100vh - 40px) * 9 / 16));
+        height: min(764px, calc(100vh - 40px));
+        width: min(430px, calc((100dvh - 40px) * 9 / 16));
+        height: min(764px, calc(100dvh - 40px));
+        border-radius: 22px;
+        border: 1px solid rgba(198, 164, 104, 0.28);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    .invite-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: scale(0.95);
+      opacity: 0.45;
+      will-change: transform, opacity;
+      transition:
+        transform var(--gate-duration) var(--gate-ease),
+        opacity 2200ms ease-out;
+    }
+
+    .invite-frame.is-open .invite-stage {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .scroll-container {
+      width: 100%;
+      height: 100%;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+      background: var(--ivory);
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .invite-frame.is-scrollable .scroll-container {
+      overflow-y: auto;
+    }
+
+    .scroll-stack {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      background: var(--ivory);
+    }
+
+    .scroll-slide {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: var(--frame-h);
+      flex: 0 0 auto;
+      line-height: 0;
+      overflow: hidden;
+      background: var(--ivory);
+      opacity: 0.92;
+      transform: translate3d(0, 14px, 0);
+      transition:
+        opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scroll-slide.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .scroll-slide-hero {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    .scroll-slide > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .scroll-slide-hero > img {
+      transform: scale(1.03);
+      transition: transform 8000ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .invite-frame.is-open .scroll-slide-hero > img {
+      transform: scale(1);
+    }
+
+    .slide-text-layer {
+      position: absolute;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: normal;
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    .reveal-line {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.96);
+      filter: blur(5px);
+      will-change: transform, opacity, filter;
+      transition:
+        opacity 1050ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms),
+        transform 1150ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms),
+        filter 1000ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms);
+    }
+
+    .ornament-rule.reveal-line {
+      transform: scaleX(0);
+      filter: none;
+    }
+
+    .scroll-slide.is-text-revealed .slide-text-layer:not(.hero-sky-overlay) .reveal-line,
+    .invite-frame.is-showing-hero-text .hero-sky-overlay .reveal-line {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0px);
+    }
+
+    .scroll-slide.is-text-revealed .slide-text-layer:not(.hero-sky-overlay) .ornament-rule.reveal-line,
+    .invite-frame.is-showing-hero-text .hero-sky-overlay .ornament-rule.reveal-line {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .ornament-rule {
+      width: 42px;
+      height: 1px;
+      flex-shrink: 0;
+    }
+
+    /* SLIDE 1 — HERO HILLSIDE WITH 3-SECOND LARGE CREST INTRO -> BIGGER SKY TEXT */
+    .scroll-slide-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      background: linear-gradient(
+        180deg,
+        rgba(252, 249, 243, 0.42) 0%,
+        rgba(252, 249, 243, 0.62) 54%,
+        rgba(252, 249, 243, 0.36) 80%,
+        rgba(252, 249, 243, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-crest-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 47%;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--frame-h) * 0.012);
+      padding: calc(var(--frame-h) * 0.04) 8% calc(var(--frame-h) * 0.02);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.92);
+      will-change: opacity, transform;
+      transition:
+        opacity 800ms ease-out,
+        transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .invite-frame.is-showing-crest .hero-crest-stage {
+      opacity: 1;
+      transform: scale(1);
+      transition:
+        opacity 1100ms ease-out 700ms,
+        transform 1400ms cubic-bezier(0.22, 1, 0.36, 1) 700ms;
+    }
+
+    .hero-crest-large {
+      width: auto;
+      height: calc(var(--frame-h) * 0.29);
+      max-width: 66%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-crest-hashtag {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(16px, calc(var(--frame-w) * 0.043), 19px);
+      letter-spacing: 0.05em;
+      color: var(--ink-olive);
+      line-height: 1.2;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(252, 249, 243, 0.9);
+    }
+
+    .hero-sky-overlay {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 45.5%;
+      justify-content: center;
+      padding: calc(var(--frame-h) * 0.04) 7% calc(var(--frame-h) * 0.015);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 500ms ease-out, visibility 0ms linear 500ms;
+    }
+
+    .invite-frame.is-showing-hero-text .hero-sky-overlay {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 500ms ease-out, visibility 0ms linear 0ms;
+    }
+
+    .hero-hashtag {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(15px, calc(var(--frame-w) * 0.041), 18px);
+      letter-spacing: 0.04em;
+      color: var(--ink-olive);
+      line-height: 1.2;
+      text-shadow: 0 1px 10px rgba(252, 249, 243, 0.88);
+    }
+
+    .hero-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(14.5px, calc(var(--frame-w) * 0.04), 17.5px);
+      line-height: 1.38;
+      color: var(--ink-body);
+      margin-top: calc(var(--frame-h) * 0.014);
+      max-width: 96%;
+      text-shadow: 0 1px 10px rgba(252, 249, 243, 0.9);
+    }
+
+    .hero-names {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin-top: calc(var(--frame-h) * 0.016);
+    }
+
+    .couple-name-primary {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(26px, calc(var(--frame-w) * 0.072), 33px);
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      color: var(--ink-forest);
+      line-height: 1.06;
+      white-space: nowrap;
+      text-shadow: 0 1px 12px rgba(252, 249, 243, 0.9);
+    }
+
+    .couple-amp {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(16px, calc(var(--frame-w) * 0.044), 20px);
+      color: var(--ink-gold);
+      line-height: 1;
+      text-shadow: 0 1px 10px rgba(252, 249, 243, 0.88);
+    }
+
+    .hero-date {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(12px, calc(var(--frame-w) * 0.032), 14px);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      color: var(--ink-forest);
+      margin-top: calc(var(--frame-h) * 0.017);
+      line-height: 1.35;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(252, 249, 243, 0.92);
+    }
+
+    .hero-venue {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(11px, calc(var(--frame-w) * 0.0295), 13px);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      color: var(--ink-gold);
+      margin-top: calc(var(--frame-h) * 0.005);
+      line-height: 1.35;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(252, 249, 243, 0.92);
+    }
+
+    /* SLIDE 2 — FORMAL INVITATION (FITTED CLEANLY ABOVE NEW TALLER MISTY HILLS) */
+    .slide-formal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 67%;
+      background: linear-gradient(
+        180deg,
+        rgba(252, 249, 243, 0.34) 0%,
+        rgba(252, 249, 243, 0.5) 72%,
+        rgba(252, 249, 243, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .formal-overlay {
+      top: calc(var(--frame-h) * 0.032);
+      left: 0;
+      right: 0;
+      height: 62.5%;
+      justify-content: center;
+      padding: calc(var(--frame-h) * 0.04) 4.5% calc(var(--frame-h) * 0.015);
+    }
+
+    .formal-invocations {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--frame-h) * 0.0055);
+    }
+
+    .formal-invocation {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(10.2px, calc(var(--frame-w) * 0.027), 11.8px);
+      letter-spacing: 0.04em;
+      padding-left: 0.04em;
+      color: var(--ink-gold);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .formal-divider {
+      background: linear-gradient(90deg, transparent, rgba(116, 86, 34, 0.55), transparent);
+      margin: calc(var(--frame-h) * 0.014) 0;
+    }
+
+    .formal-intro {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(14.8px, calc(var(--frame-w) * 0.04), 17px);
+      line-height: 1.34;
+      color: var(--ink-body);
+      max-width: 92%;
+    }
+
+    .formal-person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: calc(var(--frame-h) * 0.012);
+    }
+
+    .formal-person-bride {
+      margin-top: 0;
+    }
+
+    .formal-name {
+      font-size: clamp(23px, calc(var(--frame-w) * 0.062), 28px);
+      margin-bottom: calc(var(--frame-h) * 0.012);
+    }
+
+    .formal-lineage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--frame-h) * 0.0055);
+    }
+
+    .formal-lineage-line {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(9.4px, calc(var(--frame-w) * 0.025), 10.8px);
+      letter-spacing: 0.02em;
+      padding-left: 0.02em;
+      color: var(--ink-body);
+      line-height: 1.34;
+      white-space: nowrap;
+    }
+
+    .formal-parivar {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(10.8px, calc(var(--frame-w) * 0.0285), 12.4px);
+      letter-spacing: 0.1em;
+      padding-left: 0.1em;
+      color: var(--ink-gold);
+      margin-top: calc(var(--frame-h) * 0.01);
+      line-height: 1.34;
+      white-space: nowrap;
+    }
+
+    .formal-amp {
+      font-size: clamp(15px, calc(var(--frame-w) * 0.04), 18px);
+      margin: calc(var(--frame-h) * 0.011) 0;
+    }
+
+    /* SHARED BIGGER SINGLE-LINE EVENT TYPOGRAPHY */
+    .event-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(27px, calc(var(--frame-w) * 0.073), 32px);
+      letter-spacing: 0.07em;
+      padding-left: 0.07em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .event-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(17px, calc(var(--frame-w) * 0.046), 20px);
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
+      margin-top: calc(var(--frame-h) * 0.007);
+      line-height: 1.18;
+      white-space: nowrap;
+    }
+
+    .event-attire {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(11px, calc(var(--frame-w) * 0.029), 12.5px);
+      letter-spacing: 0.05em;
+      padding-left: 0.05em;
+      line-height: 1.38;
+      white-space: nowrap;
+    }
+
+    .event-date {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(12px, calc(var(--frame-w) * 0.032), 13.8px);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      margin-top: calc(var(--frame-h) * 0.016);
+      line-height: 1.36;
+      white-space: nowrap;
+    }
+
+    .event-time {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(11px, calc(var(--frame-w) * 0.0295), 12.8px);
+      letter-spacing: 0.1em;
+      padding-left: 0.1em;
+      margin-top: calc(var(--frame-h) * 0.005);
+      line-height: 1.36;
+      white-space: nowrap;
+    }
+
+    /* SLIDE 3 — CARNIVAL */
+    .slide-carnival::before {
+      content: '';
+      position: absolute;
+      top: 14%;
+      left: 0;
+      right: 0;
+      height: 39%;
+      background: radial-gradient(
+        ellipse 76% 66% at 50% 48%,
+        rgba(246, 248, 255, 0.66) 0%,
+        rgba(246, 248, 255, 0.36) 56%,
+        rgba(246, 248, 255, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .carnival-overlay {
+      top: 17%;
+      left: 0;
+      right: 0;
+      height: 32%;
+      justify-content: center;
+      padding: 0 7%;
+    }
+
+    .carnival-title {
+      color: var(--ink-carnival-primary);
+      text-shadow: 0 1px 12px rgba(246, 248, 255, 0.92);
+    }
+
+    .carnival-subtitle {
+      color: var(--ink-carnival-accent);
+      text-shadow: 0 1px 10px rgba(246, 248, 255, 0.92);
+    }
+
+    .carnival-divider {
+      background: linear-gradient(90deg, transparent, rgba(125, 62, 86, 0.52), transparent);
+      margin: calc(var(--frame-h) * 0.018) 0;
+    }
+
+    .carnival-attire {
+      color: var(--ink-carnival-body);
+      text-shadow: 0 1px 10px rgba(246, 248, 255, 0.94);
+    }
+
+    .carnival-date {
+      color: var(--ink-carnival-primary);
+      text-shadow: 0 1px 10px rgba(246, 248, 255, 0.94);
+    }
+
+    .carnival-time {
+      color: var(--ink-carnival-accent);
+      text-shadow: 0 1px 10px rgba(246, 248, 255, 0.94);
+    }
+
+    /* SLIDE 4 — SANGEET (PROPORTIONALLY CENTERED INSIDE CHAMPAGNE CURTAIN) */
+    .slide-sangeet::before {
+      content: '';
+      position: absolute;
+      top: 24.5%;
+      left: 51.5%;
+      right: 1%;
+      height: 28%;
+      background: radial-gradient(
+        ellipse 84% 72% at 50% 48%,
+        rgba(253, 245, 228, 0.8) 0%,
+        rgba(253, 245, 228, 0.44) 56%,
+        rgba(253, 245, 228, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .sangeet-overlay {
+      top: 26%;
+      left: 53%;
+      right: 3%;
+      height: 24.5%;
+      justify-content: center;
+      padding: 0 1.5%;
+    }
+
+    .sangeet-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(17.5px, calc(var(--frame-w) * 0.047), 20.5px);
+      letter-spacing: 0.025em;
+      padding-left: 0.025em;
+      color: var(--ink-sangeet-primary);
+      line-height: 1.12;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(253, 245, 228, 0.9);
+    }
+
+    .sangeet-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(14px, calc(var(--frame-w) * 0.037), 16.5px);
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
+      color: var(--ink-sangeet-gold);
+      margin-top: calc(var(--frame-h) * 0.004);
+      line-height: 1.18;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(253, 245, 228, 0.9);
+    }
+
+    .sangeet-divider {
+      width: 32px;
+      background: linear-gradient(90deg, transparent, rgba(130, 92, 28, 0.62), transparent);
+      margin: calc(var(--frame-h) * 0.011) 0;
+    }
+
+    .sangeet-attire {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(9.4px, calc(var(--frame-w) * 0.0245), 10.8px);
+      letter-spacing: 0.03em;
+      padding-left: 0.03em;
+      color: var(--ink-sangeet-body);
+      line-height: 1.38;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(253, 245, 228, 0.94);
+    }
+
+    .sangeet-date {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(10.4px, calc(var(--frame-w) * 0.0275), 11.8px);
+      letter-spacing: 0.09em;
+      padding-left: 0.09em;
+      color: var(--ink-sangeet-primary);
+      margin-top: calc(var(--frame-h) * 0.011);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(253, 245, 228, 0.94);
+    }
+
+    .sangeet-time {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(9.4px, calc(var(--frame-w) * 0.0245), 10.8px);
+      letter-spacing: 0.07em;
+      padding-left: 0.07em;
+      color: var(--ink-sangeet-gold);
+      margin-top: calc(var(--frame-h) * 0.003);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(253, 245, 228, 0.94);
+    }
+
+    .sangeet-dinner {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(9.4px, calc(var(--frame-w) * 0.0245), 10.8px);
+      letter-spacing: 0.04em;
+      padding-left: 0.04em;
+      color: var(--ink-sangeet-body);
+      margin-top: calc(var(--frame-h) * 0.01);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(253, 245, 228, 0.94);
+    }
+
+    .sangeet-chovihar {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(9.4px, calc(var(--frame-w) * 0.0245), 10.8px);
+      letter-spacing: 0.07em;
+      padding-left: 0.07em;
+      color: var(--ink-sangeet-gold);
+      margin-top: calc(var(--frame-h) * 0.003);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 8px rgba(253, 245, 228, 0.94);
+    }
+
+    /* SLIDE 5 — MYRA */
+
+    .myara-overlay {
+      top: 23.5%;
+      left: 16%;
+      right: 16%;
+      height: 22.5%;
+      justify-content: center;
+      padding: 0 1%;
+    }
+
+    .myara-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(22px, calc(var(--frame-w) * 0.059), 26px);
+      letter-spacing: 0.04em;
+      padding-left: 0.04em;
+      color: var(--ink-royal-primary);
+      line-height: 1.1;
+      white-space: nowrap;
+      text-shadow: 0 1px 12px rgba(246, 250, 255, 0.92);
+    }
+
+    .myara-subtitle {
+      font-size: clamp(16px, calc(var(--frame-w) * 0.043), 19px);
+      color: var(--ink-royal-gold);
+      text-shadow: 0 1px 10px rgba(246, 250, 255, 0.92);
+    }
+
+    .myara-divider {
+      width: 38px;
+      background: linear-gradient(90deg, transparent, rgba(122, 83, 26, 0.56), transparent);
+      margin: calc(var(--frame-h) * 0.015) 0;
+    }
+
+    .myara-attire {
+      font-size: clamp(10.8px, calc(var(--frame-w) * 0.0285), 12.2px);
+      color: var(--ink-royal-body);
+      text-shadow: 0 1px 10px rgba(246, 250, 255, 0.94);
+    }
+
+    .myara-date {
+      font-size: clamp(11.8px, calc(var(--frame-w) * 0.0315), 13.5px);
+      color: var(--ink-royal-primary);
+      margin-top: calc(var(--frame-h) * 0.014);
+      text-shadow: 0 1px 10px rgba(246, 250, 255, 0.94);
+    }
+
+    .myara-time {
+      font-size: clamp(10.8px, calc(var(--frame-w) * 0.0285), 12.2px);
+      color: var(--ink-royal-gold);
+      text-shadow: 0 1px 10px rgba(246, 250, 255, 0.94);
+    }
+
+    /* SLIDE 6 — BARAAT (CLEAN SKY, PUSHED 3 LINES HIGHER ABOVE PROCESSION) */
+
+    .baraat-overlay {
+      top: 6.5%;
+      left: 0;
+      right: 0;
+      height: 25%;
+      justify-content: center;
+      padding: 0 6%;
+    }
+
+    .baraat-title {
+      font-size: clamp(25px, calc(var(--frame-w) * 0.068), 30px);
+      color: var(--ink-royal-primary);
+      text-shadow: 0 1px 12px rgba(248, 249, 255, 0.92);
+    }
+
+    .baraat-subtitle {
+      color: var(--ink-royal-gold);
+      text-shadow: 0 1px 10px rgba(248, 249, 255, 0.92);
+    }
+
+    .baraat-divider {
+      background: linear-gradient(90deg, transparent, rgba(122, 83, 26, 0.54), transparent);
+      margin: calc(var(--frame-h) * 0.015) 0;
+    }
+
+    .baraat-attire {
+      color: var(--ink-royal-body);
+      text-shadow: 0 1px 10px rgba(248, 249, 255, 0.94);
+    }
+
+    .baraat-date {
+      color: var(--ink-royal-primary);
+      margin-top: calc(var(--frame-h) * 0.014);
+      text-shadow: 0 1px 10px rgba(248, 249, 255, 0.94);
+    }
+
+    .baraat-time {
+      color: var(--ink-royal-gold);
+      text-shadow: 0 1px 10px rgba(248, 249, 255, 0.94);
+    }
+
+    /* SLIDE 7 — VARMALA */
+    .slide-varmala::before {
+      content: '';
+      position: absolute;
+      top: 22%;
+      left: 14%;
+      right: 14%;
+      height: 38%;
+      background: radial-gradient(
+        ellipse 82% 72% at 50% 48%,
+        rgba(255, 248, 238, 0.64) 0%,
+        rgba(255, 248, 238, 0.34) 58%,
+        rgba(255, 248, 238, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .varmala-overlay {
+      top: 25%;
+      left: 16%;
+      right: 16%;
+      height: 36%;
+      justify-content: center;
+      padding: 0 1%;
+    }
+
+    .varmala-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(22px, calc(var(--frame-w) * 0.059), 26px);
+      letter-spacing: 0.04em;
+      padding-left: 0.04em;
+      color: var(--ink-royal-primary);
+      line-height: 1.12;
+      white-space: nowrap;
+      text-shadow: 0 1px 12px rgba(255, 248, 238, 0.92);
+    }
+
+    .varmala-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(17px, calc(var(--frame-w) * 0.046), 20px);
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
+      color: var(--ink-royal-gold);
+      margin-top: calc(var(--frame-h) * 0.008);
+      line-height: 1.2;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 248, 238, 0.92);
+    }
+
+    .varmala-divider {
+      width: 44px;
+      background: linear-gradient(90deg, transparent, rgba(122, 83, 26, 0.58), transparent);
+      margin: calc(var(--frame-h) * 0.02) 0;
+    }
+
+    .varmala-date {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(12px, calc(var(--frame-w) * 0.032), 13.8px);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      color: var(--ink-royal-primary);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 248, 238, 0.94);
+    }
+
+    .varmala-time {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(11.2px, calc(var(--frame-w) * 0.03), 12.8px);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      color: var(--ink-royal-gold);
+      margin-top: calc(var(--frame-h) * 0.005);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 248, 238, 0.94);
+    }
+
+    .varmala-subevent {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(12px, calc(var(--frame-w) * 0.032), 13.8px);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      color: var(--ink-royal-primary);
+      margin-top: calc(var(--frame-h) * 0.018);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 248, 238, 0.94);
+    }
+
+    /* SLIDE 8 — 7 VACHAN (PHERA) */
+    .slide-wedding::before {
+      content: '';
+      position: absolute;
+      top: 19%;
+      left: 14%;
+      right: 14%;
+      height: 41%;
+      background: radial-gradient(
+        ellipse 82% 72% at 50% 48%,
+        rgba(255, 246, 234, 0.64) 0%,
+        rgba(255, 246, 234, 0.34) 58%,
+        rgba(255, 246, 234, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .wedding-overlay {
+      top: 21.5%;
+      left: 16%;
+      right: 16%;
+      height: 37%;
+      justify-content: center;
+      padding: 0 1%;
+    }
+
+    .wedding-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(28px, calc(var(--frame-w) * 0.076), 34px);
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
+      color: var(--ink-royal-primary);
+      line-height: 1.1;
+      white-space: nowrap;
+      text-shadow: 0 1px 12px rgba(255, 246, 234, 0.92);
+    }
+
+    .wedding-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(17.5px, calc(var(--frame-w) * 0.047), 20.5px);
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
+      color: var(--ink-royal-gold);
+      margin-top: calc(var(--frame-h) * 0.008);
+      line-height: 1.2;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.92);
+    }
+
+    .wedding-divider {
+      width: 44px;
+      background: linear-gradient(90deg, transparent, rgba(122, 83, 26, 0.58), transparent);
+      margin: calc(var(--frame-h) * 0.02) 0;
+    }
+
+    .wedding-date {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(12.2px, calc(var(--frame-w) * 0.0325), 14px);
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: var(--ink-royal-primary);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
+    }
+
+    .wedding-time {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(11.4px, calc(var(--frame-w) * 0.0305), 13px);
+      letter-spacing: 0.11em;
+      padding-left: 0.11em;
+      color: var(--ink-royal-gold);
+      margin-top: calc(var(--frame-h) * 0.006);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
+    }
+
+    .wedding-dinner {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(11.8px, calc(var(--frame-w) * 0.0315), 13.5px);
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
+      color: var(--ink-royal-body);
+      margin-top: calc(var(--frame-h) * 0.019);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
+    }
+
+    .wedding-chovihar {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(11.4px, calc(var(--frame-w) * 0.0305), 13px);
+      letter-spacing: 0.11em;
+      padding-left: 0.11em;
+      color: var(--ink-royal-gold);
+      margin-top: calc(var(--frame-h) * 0.005);
+      line-height: 1.36;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
+    }
+
+    /* SLIDE 9 — STERLING RESORT RSVP (FITTED CLEANLY IN UPPER PASTEL SKY ABOVE RESORT) */
+    .rsvp-overlay {
+      top: 8.5%;
+      left: 0;
+      right: 0;
+      height: 48%;
+      justify-content: center;
+      padding: 0 9%;
+      pointer-events: auto;
+    }
+
+    .rsvp-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(28px, calc(var(--frame-w) * 0.076), 34px);
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: var(--ink-forest);
+      line-height: 1.06;
+      white-space: nowrap;
+      text-shadow: 0 1px 12px rgba(255, 253, 248, 0.94);
+    }
+
+    .rsvp-subtitle {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(8.8px, calc(var(--frame-w) * 0.0235), 10.4px);
+      letter-spacing: 0.15em;
+      padding-left: 0.15em;
+      color: var(--ink-gold);
+      margin-top: calc(var(--frame-h) * 0.006);
+      line-height: 1.3;
+      white-space: nowrap;
+      text-transform: uppercase;
+      text-shadow: 0 1px 10px rgba(255, 253, 248, 0.94);
+    }
+
+    .rsvp-divider {
+      width: 40px;
+      background: linear-gradient(90deg, transparent, rgba(116, 86, 34, 0.55), transparent);
+      margin: calc(var(--frame-h) * 0.013) 0;
+    }
+
+    .rsvp-controls {
+      width: 100%;
+      max-width: 286px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: calc(var(--frame-h) * 0.01);
+    }
+
+    .rsvp-input {
+      width: 100%;
+      height: clamp(34px, calc(var(--frame-w) * 0.088), 38px);
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(116, 86, 34, 0.42);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--ink-forest);
+      font-family: var(--font-sans);
+      font-size: clamp(11px, calc(var(--frame-w) * 0.0295), 12.5px);
+      font-weight: 400;
+      text-align: center;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(35, 51, 24, 0.08);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .rsvp-input::placeholder {
+      color: #6f7668;
+    }
+
+    .rsvp-input:focus {
+      border-color: var(--ink-forest);
+      box-shadow: 0 0 0 3px rgba(35, 51, 24, 0.12);
+    }
+
+    .rsvp-btn {
+      width: 100%;
+      height: clamp(34px, calc(var(--frame-w) * 0.088), 38px);
+      padding: 0 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: clamp(11px, calc(var(--frame-w) * 0.0295), 12.5px);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .rsvp-btn:active {
+      transform: scale(0.98);
+    }
+
+    .rsvp-btn-primary {
+      border: 1px solid rgba(35, 51, 24, 0.25);
+      background: linear-gradient(135deg, #354a24 0%, #233318 100%);
+      color: var(--ivory);
+      box-shadow: 0 6px 16px rgba(35, 51, 24, 0.2);
+    }
+
+    .rsvp-btn-primary:hover {
+      background: linear-gradient(135deg, #3f582b 0%, #2c401e 100%);
+    }
+
+    .rsvp-btn-secondary {
+      border: 1px solid rgba(116, 86, 34, 0.44);
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--ink-forest);
+      box-shadow: 0 4px 12px rgba(35, 51, 24, 0.08);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .rsvp-btn-secondary:hover {
+      background: #ffffff;
+    }
+
+    .rsvp-feedback {
+      min-height: 15px;
+      font-family: var(--font-sans);
+      font-size: clamp(9.5px, calc(var(--frame-w) * 0.025), 10.8px);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-forest);
+      text-align: center;
+      line-height: 1.3;
+      text-shadow: 0 1px 8px rgba(255, 253, 248, 0.95);
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+
+    .rsvp-feedback.is-visible {
+      opacity: 1;
+    }
+
+    /* SUBTLE TOP-RIGHT MUSIC MUTE / UNMUTE BUTTON */
+    .music-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 15;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(116, 86, 34, 0.38);
+      background: rgba(250, 247, 242, 0.84);
+      color: var(--ink-forest);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(20, 17, 15, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+      transition:
+        opacity 500ms ease-out 900ms,
+        transform 250ms ease,
+        background-color 200ms ease;
+    }
+
+    .invite-frame.is-open .music-toggle {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .music-toggle:hover {
+      background: rgba(255, 253, 249, 0.96);
+    }
+
+    .music-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .music-toggle .icon-muted {
+      display: none;
+    }
+
+    .music-toggle.is-muted .icon-sound {
+      display: none;
+    }
+
+    .music-toggle.is-muted .icon-muted {
+      display: block;
+    }
+
+    /* ROTATING SCROLL DOWN BADGE ON SLIDE 1 */
+    .scroll-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translate3d(-50%, 10px, 0);
+      z-index: 6;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 247, 242, 0.38);
+      background: rgba(20, 17, 15, 0.38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 700ms ease-out 500ms,
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms;
+    }
+
+    .invite-frame.is-showing-hero-text .scroll-badge {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .invite-frame.is-scrolled .scroll-badge {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 400ms ease-out;
+    }
+
+    .scroll-badge-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: badgeSpin 12s linear infinite;
+    }
+
+    .scroll-badge-arrow {
+      position: relative;
+      z-index: 2;
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: arrowBob 1.9s ease-in-out infinite;
+    }
+
+    @keyframes badgeSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes arrowBob {
+      0%, 100% { transform: translate3d(0, -2px, 0); }
+      50% { transform: translate3d(0, 3px, 0); }
+    }
+
+    /* SLOW SIDEWAYS CENTER-SPLIT WAX SEAL GATE */
+    .gate-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      overflow: hidden;
+      transition: opacity 600ms ease-out 3900ms, visibility 0ms linear 4500ms;
+    }
+
+    .invite-frame.is-open .gate-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.2%;
+      overflow: hidden;
+      will-change: transform;
+      z-index: 2;
+      transition: transform var(--gate-duration) var(--gate-ease);
+    }
+
+    .gate-left {
+      left: 0;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .gate-right {
+      right: 0;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .invite-frame.is-open .gate-left {
+      transform: translate3d(-101%, 0, 0);
+    }
+
+    .invite-frame.is-open .gate-right {
+      transform: translate3d(101%, 0, 0);
+    }
+
+    .gate-panel img {
+      position: absolute;
+      top: 0;
+      width: 199.2%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .gate-left img { left: 0; }
+    .gate-right img { right: 0; }
+
+    .gate-left::after,
+    .gate-right::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 600ms ease-out;
+    }
+
+    .gate-left::after {
+      right: 0;
+      background: linear-gradient(180deg, rgba(198, 164, 104, 0.15), rgba(198, 164, 104, 0.55), rgba(198, 164, 104, 0.15));
+    }
+
+    .gate-right::after {
+      left: 0;
+      background: linear-gradient(180deg, rgba(198, 164, 104, 0.15), rgba(198, 164, 104, 0.55), rgba(198, 164, 104, 0.15));
+    }
+
+    .invite-frame.is-open .gate-left::after,
+    .invite-frame.is-open .gate-right::after {
+      opacity: 1;
+    }
+
+    .gate-cta-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      cursor: pointer;
+      transition: opacity 380ms ease-out;
+    }
+
+    .invite-frame.is-open .gate-cta-layer {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seal-ring {
+      position: absolute;
+      top: 49.5%;
+      left: 50%;
+      width: 158px;
+      height: 158px;
+      transform: translate3d(-50%, -50%, 0);
+      border-radius: 50%;
+      border: 1.5px solid rgba(198, 164, 104, 0.55);
+      pointer-events: none;
+      animation: sealPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .gate-open-hint {
+      position: absolute;
+      bottom: 25%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(17px, calc(var(--frame-w) * 0.046), 20px);
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: #3d2d17;
+      text-shadow:
+        0 1px 10px rgba(250, 247, 242, 0.96),
+        0 0 18px rgba(250, 247, 242, 0.78);
+      pointer-events: none;
+      opacity: 1;
+    }
+
+    @keyframes sealPulse {
+      0% { transform: translate3d(-50%, -50%, 0) scale(0.94); opacity: 0.72; }
+      70% { transform: translate3d(-50%, -50%, 0) scale(1.14); opacity: 0; }
+      100% { transform: translate3d(-50%, -50%, 0) scale(1.14); opacity: 0; }
+    }
+
+    /* BESPOKE MOTION LAYERS (GPU-COMPOSITED, BEHIND TEXT) */
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .fx-layer-back {
+      z-index: 2;
+    }
+
+    /* SLIDE 1 — CONTINUOUS LOOPING PASTEL BUTTERFLIES (OPPOSITE DIRECTIONS) */
+    .butterfly-wrap {
+      position: absolute;
+      top: var(--by, 24%);
+      width: var(--bsz, 24px);
+      height: var(--bsz, 24px);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .butterfly-ltr {
+      left: -12%;
+      animation: butterflyCrossLTR var(--bdur, 14s) linear var(--bdel, 0s) infinite;
+    }
+
+    .butterfly-rtl {
+      right: -12%;
+      animation: butterflyCrossRTL var(--bdur, 15s) linear var(--bdel, 0s) infinite;
+    }
+
+    .butterfly-bob {
+      width: 100%;
+      height: 100%;
+      display: block;
+      will-change: transform;
+      animation: butterflyBob 3.2s ease-in-out var(--bdel, 0s) infinite;
+    }
+
+    .butterfly-rtl .butterfly-bob svg {
+      transform: scaleX(-1);
+    }
+
+    .butterfly-bob svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .bf-wing-l {
+      transform-box: fill-box;
+      transform-origin: 100% 50%;
+      animation: wingFlapL var(--bflap, 0.62s) ease-in-out infinite alternate;
+    }
+
+    .bf-wing-r {
+      transform-box: fill-box;
+      transform-origin: 0% 50%;
+      animation: wingFlapR var(--bflap, 0.62s) ease-in-out infinite alternate;
+    }
+
+    @keyframes wingFlapL {
+      0% { transform: scaleX(1) rotate(0deg); }
+      100% { transform: scaleX(0.32) rotate(8deg); }
+    }
+
+    @keyframes wingFlapR {
+      0% { transform: scaleX(1) rotate(0deg); }
+      100% { transform: scaleX(0.32) rotate(-8deg); }
+    }
+
+    @keyframes butterflyBob {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+      50% { transform: translate3d(0, -14px, 0) rotate(5deg); }
+    }
+
+    @keyframes butterflyCrossLTR {
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      8% { opacity: 0.95; }
+      90% { opacity: 0.95; }
+      100% { transform: translate3d(125vw, -26px, 0); opacity: 0; }
+    }
+
+    @keyframes butterflyCrossRTL {
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      8% { opacity: 0.95; }
+      90% { opacity: 0.95; }
+      100% { transform: translate3d(-125vw, -22px, 0); opacity: 0; }
+    }
+
+    /* SLIDE 3 — CARNIVAL: RIGHT->LEFT BALLOON + RISING BOTTOM->TOP BALLOON + FALLING STARS */
+    .carnival-balloon-track {
+      position: absolute;
+      top: 15.5%;
+      left: 0;
+      width: 100%;
+      height: 20%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .carnival-balloon-mover {
+      position: absolute;
+      top: 0;
+      right: -20%;
+      width: 17%;
+      will-change: transform;
+      animation: balloonCross 26s linear infinite;
+    }
+
+    .carnival-balloon-bob {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform;
+      animation: balloonBob 4.8s ease-in-out infinite;
+    }
+
+    @keyframes balloonCross {
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      6% { opacity: 0.96; }
+      92% { opacity: 0.96; }
+      100% { transform: translate3d(-740%, -10px, 0); opacity: 0; }
+    }
+
+    @keyframes balloonBob {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.2deg); }
+      50% { transform: translate3d(0, -8px, 0) rotate(1.2deg); }
+    }
+
+    .carnival-balloon-rise-clip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52.5%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .carnival-balloon-riser {
+      position: absolute;
+      left: 59%;
+      top: 94%;
+      width: 12.5%;
+      will-change: transform, opacity;
+      animation: balloonRise 22s linear -4s infinite;
+    }
+
+    @keyframes balloonRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
+      8% { opacity: 0.95; }
+      50% { transform: translate3d(-10px, -32vh, 0) scale(0.96); opacity: 0.95; }
+      90% { opacity: 0.92; }
+      100% { transform: translate3d(8px, -66vh, 0) scale(1); opacity: 0; }
+    }
+
+    .falling-star {
+      position: absolute;
+      top: -4%;
+      left: var(--x, 50%);
+      width: var(--sz, 11px);
+      height: var(--sz, 11px);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: starFall var(--dur, 12s) linear var(--del, 0s) infinite;
+    }
+
+    .falling-star svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 3px rgba(244, 208, 63, 0.55));
+    }
+
+    @keyframes starFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      10% {
+        opacity: var(--op, 0.88);
+      }
+      50% {
+        transform: translate3d(var(--drift, 14px), 50vh, 0) rotate(160deg) scale(1);
+        opacity: var(--op, 0.88);
+      }
+      90% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 14px) * -0.5), 102vh, 0) rotate(320deg) scale(0.75);
+        opacity: 0;
+      }
+    }
+
+    /* SLIDE 4 — SANGEET: NATURAL SUBTLE DIM-IN / DIM-OUT LANTERN LIGHTS + GOLD MOTES */
+    .sangeet-glow {
+      position: absolute;
+      left: var(--x, 50%);
+      top: var(--y, 18%);
+      width: var(--sz, 44px);
+      height: var(--sz, 44px);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        circle,
+        rgba(255, 232, 168, 0.54) 0%,
+        rgba(255, 204, 108, 0.24) 42%,
+        rgba(244, 178, 68, 0) 72%
+      );
+      will-change: transform, opacity;
+      animation: romanticLight var(--dur, 7.6s) ease-in-out var(--del, 0s) infinite alternate;
+    }
+
+    @keyframes romanticLight {
+      0% { transform: translate(-50%, -50%) scale(0.86); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.72; }
+    }
+
+    .sangeet-mote {
+      position: absolute;
+      bottom: 8%;
+      left: var(--x, 50%);
+      width: var(--sz, 4px);
+      height: var(--sz, 4px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3c4 0%, #e9bc5c 65%, transparent 100%);
+      box-shadow: 0 0 6px rgba(255, 218, 128, 0.65);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: moteRise var(--dur, 10s) ease-in-out var(--del, 0s) infinite;
+    }
+
+    @keyframes moteRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+      18% { opacity: 0.78; }
+      55% { transform: translate3d(var(--drift, 14px), -28vh, 0) scale(1); opacity: 0.65; }
+      100% { transform: translate3d(calc(var(--drift, 14px) * -0.6), -58vh, 0) scale(0.45); opacity: 0; }
+    }
+
+    /* SLIDE 5 — MYRA: REAL WATERCOLOR HANGING LOTUSES NATURALLY OPENING (>1.5S HOLD) & CLOSING */
+    .myra-lotus {
+      position: absolute;
+      left: var(--lx, 50%);
+      top: var(--ly, 15%);
+      width: 5.2%;
+      aspect-ratio: 42 / 61;
+      transform: translate(-50%, -4%);
+      pointer-events: none;
+    }
+
+    .lotus-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transform-origin: 50% 6%;
+      will-change: transform, opacity;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lotus-layer-ol {
+      animation: realLotusOL 8s ease-in-out var(--ldel, 0s) infinite;
+    }
+
+    .lotus-layer-or {
+      animation: realLotusOR 8s ease-in-out var(--ldel, 0s) infinite;
+    }
+
+    .lotus-layer-il {
+      animation: realLotusIL 8s ease-in-out var(--ldel, 0s) infinite;
+    }
+
+    .lotus-layer-ir {
+      animation: realLotusIR 8s ease-in-out var(--ldel, 0s) infinite;
+    }
+
+    .lotus-layer-center {
+      z-index: 2;
+      animation: realLotusCenter 8s ease-in-out var(--ldel, 0s) infinite;
+    }
+
+    @keyframes realLotusOL {
+      0%, 10%, 92%, 100% { transform: rotate(0deg) scaleX(0.92); opacity: 0.72; }
+      40%, 64% { transform: rotate(-50deg) scaleX(0.88) scaleY(0.96); opacity: 0.94; }
+    }
+
+    @keyframes realLotusOR {
+      0%, 10%, 92%, 100% { transform: rotate(0deg) scaleX(-0.92); opacity: 0.72; }
+      40%, 64% { transform: rotate(50deg) scaleX(-0.88) scaleY(0.96); opacity: 0.94; }
+    }
+
+    @keyframes realLotusIL {
+      0%, 10%, 92%, 100% { transform: rotate(0deg) scaleX(0.96); opacity: 0.85; }
+      40%, 64% { transform: rotate(-26deg) scaleX(0.92); opacity: 0.98; }
+    }
+
+    @keyframes realLotusIR {
+      0%, 10%, 92%, 100% { transform: rotate(0deg) scaleX(-0.96); opacity: 0.85; }
+      40%, 64% { transform: rotate(26deg) scaleX(-0.92); opacity: 0.98; }
+    }
+
+    @keyframes realLotusCenter {
+      0%, 10%, 92%, 100% { transform: scale(1); }
+      40%, 64% { transform: scale(1.04, 0.96); }
+    }
+
+    /* SLIDES 6, 7, 8 — LUSH PASTEL-PINK & BOUGAINVILLEA PETAL SHOWER */
+    .pink-petal {
+      position: absolute;
+      top: -5%;
+      left: var(--x, 50%);
+      width: var(--sz, 12px);
+      height: calc(var(--sz, 12px) * 1.25);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: petalShower var(--dur, 11s) linear var(--del, 0s) infinite;
+    }
+
+    .pink-petal svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes petalShower {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      9% {
+        opacity: var(--op, 0.8);
+      }
+      35% {
+        transform: translate3d(var(--sway, 18px), 35vh, 0) rotate(115deg);
+        opacity: var(--op, 0.8);
+      }
+      70% {
+        transform: translate3d(calc(var(--sway, 18px) * -0.7), 72vh, 0) rotate(245deg);
+        opacity: 0.74;
+      }
+      93% {
+        opacity: 0.56;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 18px) * 0.4), 103vh, 0) rotate(350deg);
+        opacity: 0;
+      }
+    }
+
+    /* iOS GPU OPTIMIZATION: ONLY ANIMATE SLIDES CURRENTLY IN VIEWPORT */
+    .scroll-slide:not(.is-in-view) .fx-layer *,
+    .scroll-slide:not(.is-in-view) .carnival-balloon-mover,
+    .scroll-slide:not(.is-in-view) .carnival-balloon-bob,
+    .scroll-slide:not(.is-in-view) .carnival-balloon-riser {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --gate-duration: 600ms; }
+      .seal-ring, .scroll-badge-ring, .scroll-badge-arrow, .butterfly-wrap, .butterfly-bob, .bf-wing-l, .bf-wing-r, .carnival-balloon-mover, .carnival-balloon-bob, .carnival-balloon-riser, .falling-star, .sangeet-glow, .sangeet-mote, .lotus-layer-ol, .lotus-layer-or, .lotus-layer-il, .lotus-layer-ir, .lotus-layer-center, .pink-petal { animation: none; }
+      .scroll-slide, .slide-text-layer, .slide-text-layer > * {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+      }
+      .hero-crest-stage { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="viewport-shell">
+    <div class="invite-frame" id="inviteFrame">
+
+      <section class="invite-stage" id="inviteStage" aria-label="Wedding invitation">
+        <div class="scroll-container" id="scrollContainer">
+          <div class="scroll-stack">
+
+            <div class="scroll-slide scroll-slide-hero is-visible is-in-view" data-slide="1">
+              <img src="assets/slide_00_hillside.jpg" alt="Misty pastel hillside village watercolor illustration" />
+              <div class="fx-layer" aria-hidden="true">
+                <span class="butterfly-wrap butterfly-ltr" style="--by:54%;--bsz:38px;--bdur:16.5s;--bdel:-1.2s;--bflap:0.54s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#f26d85" fill-opacity="0.94" stroke="#c94a63" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#ffd1da" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#f26d85" fill-opacity="0.9" stroke="#c94a63" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#ffd1da" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#f26d85" fill-opacity="0.94" stroke="#c94a63" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#ffd1da" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#f26d85" fill-opacity="0.9" stroke="#c94a63" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#ffd1da" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-ltr" style="--by:62%;--bsz:34px;--bdur:19.0s;--bdel:-6.8s;--bflap:0.58s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#f5b841" fill-opacity="0.94" stroke="#cf8e1d" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#ffebb5" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#f5b841" fill-opacity="0.9" stroke="#cf8e1d" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#ffebb5" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#f5b841" fill-opacity="0.94" stroke="#cf8e1d" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#ffebb5" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#f5b841" fill-opacity="0.9" stroke="#cf8e1d" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#ffebb5" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-ltr" style="--by:70%;--bsz:42px;--bdur:17.4s;--bdel:-11.5s;--bflap:0.52s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#5ca8e6" fill-opacity="0.94" stroke="#3a81bd" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#d2ecff" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#5ca8e6" fill-opacity="0.9" stroke="#3a81bd" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#d2ecff" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#5ca8e6" fill-opacity="0.94" stroke="#3a81bd" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#d2ecff" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#5ca8e6" fill-opacity="0.9" stroke="#3a81bd" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#d2ecff" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-ltr" style="--by:78%;--bsz:35px;--bdur:15.8s;--bdel:-3.9s;--bflap:0.6s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#c476d8" fill-opacity="0.94" stroke="#974ead" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#f2d6fa" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#c476d8" fill-opacity="0.9" stroke="#974ead" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#f2d6fa" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#c476d8" fill-opacity="0.94" stroke="#974ead" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#f2d6fa" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#c476d8" fill-opacity="0.9" stroke="#974ead" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#f2d6fa" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-ltr" style="--by:85%;--bsz:39px;--bdur:18.2s;--bdel:-14.2s;--bflap:0.55s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#f58b60" fill-opacity="0.94" stroke="#cb6239" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#ffd9c7" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#f58b60" fill-opacity="0.9" stroke="#cb6239" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#ffd9c7" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#f58b60" fill-opacity="0.94" stroke="#cb6239" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#ffd9c7" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#f58b60" fill-opacity="0.9" stroke="#cb6239" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#ffd9c7" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-rtl" style="--by:56%;--bsz:36px;--bdur:17.0s;--bdel:-2.6s;--bflap:0.56s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#f5b841" fill-opacity="0.94" stroke="#cf8e1d" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#ffebb5" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#f5b841" fill-opacity="0.9" stroke="#cf8e1d" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#ffebb5" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#f5b841" fill-opacity="0.94" stroke="#cf8e1d" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#ffebb5" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#f5b841" fill-opacity="0.9" stroke="#cf8e1d" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#ffebb5" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-rtl" style="--by:64%;--bsz:41px;--bdur:18.6s;--bdel:-8.4s;--bflap:0.52s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#f26d85" fill-opacity="0.94" stroke="#c94a63" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#ffd1da" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#f26d85" fill-opacity="0.9" stroke="#c94a63" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#ffd1da" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#f26d85" fill-opacity="0.94" stroke="#c94a63" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#ffd1da" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#f26d85" fill-opacity="0.9" stroke="#c94a63" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#ffd1da" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-rtl" style="--by:73%;--bsz:34px;--bdur:16.0s;--bdel:-13.1s;--bflap:0.6s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#5ca8e6" fill-opacity="0.94" stroke="#3a81bd" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#d2ecff" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#5ca8e6" fill-opacity="0.9" stroke="#3a81bd" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#d2ecff" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#5ca8e6" fill-opacity="0.94" stroke="#3a81bd" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#d2ecff" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#5ca8e6" fill-opacity="0.9" stroke="#3a81bd" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#d2ecff" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-rtl" style="--by:81%;--bsz:39px;--bdur:19.4s;--bdel:-5.2s;--bflap:0.54s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#f58b60" fill-opacity="0.94" stroke="#cb6239" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#ffd9c7" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#f58b60" fill-opacity="0.9" stroke="#cb6239" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#ffd9c7" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#f58b60" fill-opacity="0.94" stroke="#cb6239" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#ffd9c7" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#f58b60" fill-opacity="0.9" stroke="#cb6239" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#ffd9c7" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+                <span class="butterfly-wrap butterfly-rtl" style="--by:88%;--bsz:35px;--bdur:17.2s;--bdel:-10.4s;--bflap:0.58s;"><span class="butterfly-bob"><svg viewBox="0 0 80 72" fill="none"><g class="bf-wing-l"><path d="M38 34 C28 14 8 6 5 21 C3 31 15 39 38 36 Z" fill="#c476d8" fill-opacity="0.94" stroke="#974ead" stroke-width="1.2"/><path d="M36 33 C28 20 14 15 12 24 C11 30 21 35 36 34 Z" fill="#f2d6fa" fill-opacity="0.78"/><circle cx="17" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M38 37 C23 39 11 49 16 60 C20 67 32 61 38 44 Z" fill="#c476d8" fill-opacity="0.9" stroke="#974ead" stroke-width="1.1"/><path d="M36 40 C26 43 18 50 21 56 C24 60 32 55 36 44 Z" fill="#f2d6fa" fill-opacity="0.74"/></g><g class="bf-wing-r"><path d="M42 34 C52 14 72 6 75 21 C77 31 65 39 42 36 Z" fill="#c476d8" fill-opacity="0.94" stroke="#974ead" stroke-width="1.2"/><path d="M44 33 C52 20 66 15 68 24 C69 30 59 35 44 34 Z" fill="#f2d6fa" fill-opacity="0.78"/><circle cx="63" cy="24" r="2.3" fill="#ffffff" fill-opacity="0.78"/><path d="M42 37 C57 39 69 49 64 60 C60 67 48 61 42 44 Z" fill="#c476d8" fill-opacity="0.9" stroke="#974ead" stroke-width="1.1"/><path d="M44 40 C54 43 62 50 59 56 C56 60 48 55 44 44 Z" fill="#f2d6fa" fill-opacity="0.74"/></g><path d="M39 24 C36 16 32 11 29 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><path d="M41 24 C44 16 48 11 51 9" stroke="#5b4735" stroke-width="1.15" stroke-linecap="round"/><circle cx="29" cy="9" r="1.25" fill="#5b4735"/><circle cx="51" cy="9" r="1.25" fill="#5b4735"/><ellipse cx="40" cy="37" rx="2.1" ry="12" fill="#5b4735" fill-opacity="0.88"/><circle cx="40" cy="24" r="2.3" fill="#5b4735" fill-opacity="0.92"/></svg></span></span>
+              </div>
+              <div class="hero-crest-stage" aria-hidden="true">
+                <img class="hero-crest-large" src="assets/kp_crest_logo.png" alt="K and P botanical wedding monogram" />
+                <p class="hero-crest-hashtag">#PrathamKiKhushi</p>
+              </div>
+              <div class="slide-text-layer hero-sky-overlay">
+                <p class="hero-quote">&ldquo;A story written by destiny, a bond sealed by love,<br />and a forever that begins today.&rdquo;</p>
+                <div class="hero-names">
+                  <span class="couple-name-primary">PRATHAM</span>
+                  <span class="couple-amp">&amp;</span>
+                  <span class="couple-name-primary">KHUSHI</span>
+                </div>
+                <p class="hero-date">26th &amp; 27th February 2027</p>
+                <p class="hero-venue">Ooty, Sterling by Fern Hills</p>
+              </div>
+              <button type="button" class="scroll-badge" id="scrollBadgeBtn" aria-label="Scroll down">
+                <svg class="scroll-badge-ring" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <path id="scrollCirclePath" d="M 50, 50 m -34, 0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
+                  </defs>
+                  <text fill="#faf7f2" font-size="9.5" font-weight="600" letter-spacing="2.4">
+                    <textPath href="#scrollCirclePath" startOffset="0%">SCROLL DOWN • SCROLL DOWN •</textPath>
+                  </text>
+                </svg>
+                <span class="scroll-badge-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="scroll-slide slide-formal" data-slide="2">
+              <img src="assets/slide_02_pastel_sky.jpg" alt="Pastel sky over blue-green hills watercolor illustration" />
+              <div class="slide-text-layer formal-overlay">
+                <div class="formal-invocations">
+                  <p class="formal-invocation">II Shree Ganeshay Namah II</p>
+                  <p class="formal-invocation">II Shree Shankeshwar Parshwanathay Namah II</p>
+                  <p class="formal-invocation">II Shree Gautam Swami Namah II</p>
+                  <p class="formal-invocation">II Shree Ambey Mata Namah II</p>
+                </div>
+                <div class="ornament-rule formal-divider" aria-hidden="true"></div>
+                <p class="formal-intro">Ambavat Family cordially solicits the honor of your esteemed presence at the wedding celebrations of</p>
+                <div class="formal-person">
+                  <p class="couple-name-primary formal-name">PRATHAM</p>
+                  <div class="formal-lineage">
+                    <p class="formal-lineage-line">GS/o Late Smt Manibai Pukhrajji Ambavat (Sheoganj)</p>
+                    <p class="formal-lineage-line">S/o Varsha Nirmal Ambavat</p>
+                  </div>
+                </div>
+                <p class="couple-amp formal-amp">&amp;</p>
+                <div class="formal-person formal-person-bride">
+                  <p class="couple-name-primary formal-name">KHUSHI</p>
+                  <div class="formal-lineage">
+                    <p class="formal-lineage-line">GG/D/o Sanghvi Late Smt Sukhiben Babulalji (Sheoganj)</p>
+                    <p class="formal-lineage-line">G/D/o Sanghvi Smt Saraswatiben Popatlalji</p>
+                    <p class="formal-lineage-line">D/o Sanghvi Smt Pinky Kalpeshji Jain</p>
+                  </div>
+                  <p class="formal-parivar">Bhuvansaka Parmar Parivar</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="scroll-slide slide-carnival" data-slide="3">
+              <img src="assets/slide_04_carnival.jpg" alt="Pastel carnival celebration illustration" />
+              <div class="carnival-balloon-track" aria-hidden="true">
+                <div class="carnival-balloon-mover">
+                  <img class="carnival-balloon-bob" src="assets/carnival_balloon.png" alt="" />
+                </div>
+              </div>
+              <div class="carnival-balloon-rise-clip" aria-hidden="true">
+                <div class="carnival-balloon-riser">
+                  <img class="carnival-balloon-bob" src="assets/carnival_balloon.png" alt="" />
+                </div>
+              </div>
+              <div class="fx-layer" aria-hidden="true">
+                <span class="falling-star" style="--x:8%;--sz:10px;--dur:11.5s;--del:-1.2s;--drift:14px;--op:0.85;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:18%;--sz:12px;--dur:13.8s;--del:-6.4s;--drift:-16px;--op:0.82;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:29%;--sz:9px;--dur:10.6s;--del:-3.5s;--drift:12px;--op:0.78;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:41%;--sz:11px;--dur:14.5s;--del:-9.2s;--drift:-14px;--op:0.84;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:53%;--sz:10px;--dur:12.2s;--del:-2.1s;--drift:16px;--op:0.8;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:64%;--sz:12px;--dur:13.4s;--del:-7.8s;--drift:-12px;--op:0.86;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:75%;--sz:9px;--dur:11.0s;--del:-4.7s;--drift:15px;--op:0.78;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:84%;--sz:11px;--dur:14.2s;--del:-10.5s;--drift:-15px;--op:0.84;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:92%;--sz:10px;--dur:12.6s;--del:-5.3s;--drift:10px;--op:0.8;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+                <span class="falling-star" style="--x:48%;--sz:9px;--dur:15.0s;--del:-12.0s;--drift:-10px;--op:0.75;color:#f2cb3b;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4 6.9.6-5.2 4.5 1.6 6.8L12 16.7 6.1 20.3l1.6-6.8L2.5 9l6.9-.6L12 2z"/></svg></span>
+              </div>
+              <div class="slide-text-layer carnival-overlay">
+                <p class="event-title carnival-title">The Grand Gala</p>
+                <p class="event-subtitle carnival-subtitle">(Carnival)</p>
+                <div class="ornament-rule carnival-divider" aria-hidden="true"></div>
+                <p class="event-attire carnival-attire">Attire &ndash; Dreamland pastel colours</p>
+                <p class="event-date carnival-date">26th Feb 2027</p>
+                <p class="event-time carnival-time">02:00 PM onwards</p>
+              </div>
+            </div>
+
+            <div class="scroll-slide slide-sangeet" data-slide="4">
+              <img src="assets/slide_06_sangeet_2.jpg" alt="Sangeet evening dance illustration" />
+              <div class="fx-layer fx-layer-back" aria-hidden="true">
+                <span class="sangeet-glow" style="--x:50%;--y:12%;--sz:82px;--dur:8.4s;--del:0.0s;"></span>
+                <span class="sangeet-glow" style="--x:16%;--y:18%;--sz:42px;--dur:7.4s;--del:-2.0s;"></span>
+                <span class="sangeet-glow" style="--x:25%;--y:22%;--sz:36px;--dur:8.2s;--del:-4.1s;"></span>
+                <span class="sangeet-glow" style="--x:36%;--y:20%;--sz:38px;--dur:7.6s;--del:-1.3s;"></span>
+                <span class="sangeet-glow" style="--x:77%;--y:18%;--sz:44px;--dur:8.0s;--del:-3.4s;"></span>
+                <span class="sangeet-glow" style="--x:87%;--y:17%;--sz:42px;--dur:7.2s;--del:-4.8s;"></span>
+                <span class="sangeet-glow" style="--x:95%;--y:20%;--sz:38px;--dur:8.6s;--del:-2.7s;"></span>
+                <span class="sangeet-mote" style="--x:14%;--sz:4px;--dur:10.5s;--del:-1.5s;--drift:12px;"></span>
+                <span class="sangeet-mote" style="--x:24%;--sz:3px;--dur:12.0s;--del:-5.2s;--drift:-14px;"></span>
+                <span class="sangeet-mote" style="--x:36%;--sz:4px;--dur:9.8s;--del:-3.1s;--drift:10px;"></span>
+                <span class="sangeet-mote" style="--x:46%;--sz:3px;--dur:11.4s;--del:-7.4s;--drift:-12px;"></span>
+                <span class="sangeet-mote" style="--x:58%;--sz:4px;--dur:12.6s;--del:-2.3s;--drift:14px;"></span>
+                <span class="sangeet-mote" style="--x:68%;--sz:3px;--dur:10.2s;--del:-6.1s;--drift:-10px;"></span>
+                <span class="sangeet-mote" style="--x:78%;--sz:4px;--dur:11.8s;--del:-4.0s;--drift:12px;"></span>
+                <span class="sangeet-mote" style="--x:88%;--sz:3px;--dur:9.6s;--del:-8.2s;--drift:-14px;"></span>
+                <span class="sangeet-mote" style="--x:31%;--sz:3px;--dur:13.0s;--del:-9.5s;--drift:11px;"></span>
+                <span class="sangeet-mote" style="--x:72%;--sz:4px;--dur:12.2s;--del:-1.0s;--drift:-11px;"></span>
+              </div>
+              <div class="slide-text-layer sangeet-overlay">
+                <p class="sangeet-title">The Melody of Love</p>
+                <p class="sangeet-subtitle">(Sangeet)</p>
+                <div class="ornament-rule sangeet-divider" aria-hidden="true"></div>
+                <p class="sangeet-attire">Attire &ndash; A royal soiree</p>
+                <p class="sangeet-date">26th Feb 2027</p>
+                <p class="sangeet-time">06:30 PM onwards</p>
+                <p class="sangeet-dinner">Followed by dinner</p>
+                <p class="sangeet-chovihar">(Chovihar)</p>
+              </div>
+            </div>
+
+            <div class="scroll-slide slide-myara" data-slide="5">
+              <img src="assets/slide_03_myara.jpg" alt="Myara ceremony illustration" />
+              <div class="fx-layer" aria-hidden="true">
+                <span class="myra-lotus" style="--lx:27.5%;--ly:20.13%;--ldel:0.0s;"><img class="lotus-layer lotus-layer-ol" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-or" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-il" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-ir" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-center" src="assets/myra_lotus_bud.png" alt="" /></span>
+                <span class="myra-lotus" style="--lx:37.44%;--ly:13.93%;--ldel:-0.45s;"><img class="lotus-layer lotus-layer-ol" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-or" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-il" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-ir" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-center" src="assets/myra_lotus_bud.png" alt="" /></span>
+                <span class="myra-lotus" style="--lx:49.94%;--ly:9.71%;--ldel:-0.9s;"><img class="lotus-layer lotus-layer-ol" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-or" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-il" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-ir" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-center" src="assets/myra_lotus_bud.png" alt="" /></span>
+                <span class="myra-lotus" style="--lx:62.19%;--ly:13.93%;--ldel:-0.45s;"><img class="lotus-layer lotus-layer-ol" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-or" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-il" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-ir" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-center" src="assets/myra_lotus_bud.png" alt="" /></span>
+                <span class="myra-lotus" style="--lx:72.0%;--ly:19.14%;--ldel:0.0s;"><img class="lotus-layer lotus-layer-ol" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-or" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-il" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-ir" src="assets/myra_lotus_bud.png" alt="" /><img class="lotus-layer lotus-layer-center" src="assets/myra_lotus_bud.png" alt="" /></span>
+              </div>
+              <div class="slide-text-layer myara-overlay">
+                <p class="myara-title">The Mama&rsquo;s Blessing</p>
+                <p class="event-subtitle myara-subtitle">(Myra)</p>
+                <div class="ornament-rule myara-divider" aria-hidden="true"></div>
+                <p class="event-attire myara-attire">Attire &ndash; Ethnic elegance</p>
+                <p class="event-date myara-date">27th Feb 2027</p>
+                <p class="event-time myara-time">09:30 AM onwards</p>
+              </div>
+            </div>
+
+            <div class="scroll-slide slide-baraat" data-slide="6">
+              <img src="assets/slide_07_baraat.jpg" alt="Pratham Ki Baraat celebration" />
+              <div class="fx-layer" aria-hidden="true">
+                <span class="pink-petal" style="--x:3%;--sz:11px;--dur:11.4s;--del:-0.6s;--sway:18px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:8%;--sz:13px;--dur:13.6s;--del:-5.2s;--sway:-20px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:12%;--sz:10px;--dur:10.8s;--del:-2.9s;--sway:15px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:17%;--sz:12px;--dur:14.4s;--del:-8.1s;--sway:-17px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:21%;--sz:11px;--dur:12.2s;--del:-1.8s;--sway:16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:25%;--sz:13px;--dur:13.8s;--del:-6.7s;--sway:-18px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:29%;--sz:10px;--dur:11.0s;--del:-4.1s;--sway:19px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:33%;--sz:12px;--dur:14.6s;--del:-9.5s;--sway:-16px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:37%;--sz:11px;--dur:12.4s;--del:-1.4s;--sway:15px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:41%;--sz:13px;--dur:13.2s;--del:-7.0s;--sway:-19px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:45%;--sz:10px;--dur:11.6s;--del:-3.7s;--sway:14px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:49%;--sz:11px;--dur:14.8s;--del:-11.2s;--sway:-16px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:53%;--sz:12px;--dur:13.9s;--del:-12.4s;--sway:18px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:57%;--sz:11px;--dur:12.7s;--del:-10.0s;--sway:-15px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:61%;--sz:10px;--dur:11.2s;--del:-2.3s;--sway:17px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:65%;--sz:13px;--dur:14.1s;--del:-6.1s;--sway:-19px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:69%;--sz:11px;--dur:12.0s;--del:-4.8s;--sway:16px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:73%;--sz:12px;--dur:13.5s;--del:-8.9s;--sway:-17px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:77%;--sz:10px;--dur:10.9s;--del:-1.1s;--sway:15px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:81%;--sz:13px;--dur:14.5s;--del:-7.6s;--sway:-20px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:85%;--sz:11px;--dur:12.3s;--del:-3.3s;--sway:16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:89%;--sz:12px;--dur:13.7s;--del:-9.2s;--sway:-15px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:93%;--sz:10px;--dur:11.5s;--del:-5.8s;--sway:14px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:15%;--sz:10px;--dur:15.2s;--del:-13.1s;--sway:-14px;--op:0.72;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:35%;--sz:11px;--dur:14.9s;--del:-12.0s;--sway:16px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:55%;--sz:12px;--dur:15.4s;--del:-13.8s;--sway:-18px;--op:0.72;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:75%;--sz:10px;--dur:14.3s;--del:-11.6s;--sway:15px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:87%;--sz:11px;--dur:13.1s;--del:-10.8s;--sway:-16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+              </div>
+              <div class="slide-text-layer baraat-overlay">
+                <p class="event-title baraat-title">Band Baaja Baarat</p>
+                <p class="event-subtitle baraat-subtitle">(Baarat Prasthan)</p>
+                <div class="ornament-rule baraat-divider" aria-hidden="true"></div>
+                <p class="event-attire baraat-attire">Attire &ndash; Desi royale</p>
+                <p class="event-date baraat-date">27th Feb 2027</p>
+                <p class="event-time baraat-time">02:30 PM onwards</p>
+              </div>
+            </div>
+
+            <div class="scroll-slide slide-varmala" data-slide="7">
+              <img src="assets/slide_08_varmala.jpg" alt="Varmala ceremony illustration" />
+              <div class="fx-layer" aria-hidden="true">
+                <span class="pink-petal" style="--x:6%;--sz:11px;--dur:11.4s;--del:-1.2s;--sway:18px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:11%;--sz:13px;--dur:13.6s;--del:-5.8s;--sway:-20px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:15%;--sz:10px;--dur:10.8s;--del:-3.5s;--sway:15px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:20%;--sz:12px;--dur:14.4s;--del:-8.7s;--sway:-17px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:24%;--sz:11px;--dur:12.2s;--del:-2.4s;--sway:16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:28%;--sz:13px;--dur:13.8s;--del:-7.3s;--sway:-18px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:32%;--sz:10px;--dur:11.0s;--del:-4.7s;--sway:19px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:36%;--sz:12px;--dur:14.6s;--del:-10.1s;--sway:-16px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:40%;--sz:11px;--dur:12.4s;--del:-2.0s;--sway:15px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:44%;--sz:13px;--dur:13.2s;--del:-7.6s;--sway:-19px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:48%;--sz:10px;--dur:11.6s;--del:-4.3s;--sway:14px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:52%;--sz:11px;--dur:14.8s;--del:-11.8s;--sway:-16px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:56%;--sz:12px;--dur:13.9s;--del:-13.0s;--sway:18px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:60%;--sz:11px;--dur:12.7s;--del:-10.6s;--sway:-15px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:64%;--sz:10px;--dur:11.2s;--del:-2.9s;--sway:17px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:68%;--sz:13px;--dur:14.1s;--del:-6.7s;--sway:-19px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:72%;--sz:11px;--dur:12.0s;--del:-5.4s;--sway:16px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:76%;--sz:12px;--dur:13.5s;--del:-9.5s;--sway:-17px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:80%;--sz:10px;--dur:10.9s;--del:-1.7s;--sway:15px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:84%;--sz:13px;--dur:14.5s;--del:-8.2s;--sway:-20px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:88%;--sz:11px;--dur:12.3s;--del:-3.9s;--sway:16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:92%;--sz:12px;--dur:13.7s;--del:-9.8s;--sway:-15px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:96%;--sz:10px;--dur:11.5s;--del:-6.4s;--sway:14px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:18%;--sz:10px;--dur:15.2s;--del:-13.7s;--sway:-14px;--op:0.72;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:38%;--sz:11px;--dur:14.9s;--del:-12.6s;--sway:16px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:58%;--sz:12px;--dur:15.4s;--del:-14.4s;--sway:-18px;--op:0.72;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:78%;--sz:10px;--dur:14.3s;--del:-12.2s;--sway:15px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:90%;--sz:11px;--dur:13.1s;--del:-11.4s;--sway:-16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+              </div>
+              <div class="slide-text-layer varmala-overlay">
+                <p class="varmala-title">The Eternal Exchange</p>
+                <p class="varmala-subtitle">(Varmala)</p>
+                <div class="ornament-rule varmala-divider" aria-hidden="true"></div>
+                <p class="varmala-date">27th Feb 2027</p>
+                <p class="varmala-time">05:30 PM</p>
+                <p class="varmala-subevent">Samdhi Milan</p>
+                <p class="varmala-time">6:00 PM</p>
+              </div>
+            </div>
+
+            <div class="scroll-slide slide-wedding" data-slide="8">
+              <img src="assets/slide_08_wedding.jpg" alt="Wedding pheras ceremony illustration" />
+              <div class="fx-layer" aria-hidden="true">
+                <span class="pink-petal" style="--x:4%;--sz:11px;--dur:11.4s;--del:-1.8s;--sway:18px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:9%;--sz:13px;--dur:13.6s;--del:-6.4s;--sway:-20px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:13%;--sz:10px;--dur:10.8s;--del:-4.1s;--sway:15px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:18%;--sz:12px;--dur:14.4s;--del:-9.3s;--sway:-17px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:22%;--sz:11px;--dur:12.2s;--del:-3.0s;--sway:16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:26%;--sz:13px;--dur:13.8s;--del:-7.9s;--sway:-18px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:30%;--sz:10px;--dur:11.0s;--del:-5.3s;--sway:19px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:34%;--sz:12px;--dur:14.6s;--del:-10.7s;--sway:-16px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:38%;--sz:11px;--dur:12.4s;--del:-2.6s;--sway:15px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:42%;--sz:13px;--dur:13.2s;--del:-8.2s;--sway:-19px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:46%;--sz:10px;--dur:11.6s;--del:-4.9s;--sway:14px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:50%;--sz:11px;--dur:14.8s;--del:-12.4s;--sway:-16px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:54%;--sz:12px;--dur:13.9s;--del:-13.6s;--sway:18px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:58%;--sz:11px;--dur:12.7s;--del:-11.2s;--sway:-15px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:62%;--sz:10px;--dur:11.2s;--del:-3.5s;--sway:17px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:66%;--sz:13px;--dur:14.1s;--del:-7.3s;--sway:-19px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:70%;--sz:11px;--dur:12.0s;--del:-6.0s;--sway:16px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:74%;--sz:12px;--dur:13.5s;--del:-10.1s;--sway:-17px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:78%;--sz:10px;--dur:10.9s;--del:-2.3s;--sway:15px;--op:0.82;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:82%;--sz:13px;--dur:14.5s;--del:-8.8s;--sway:-20px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:86%;--sz:11px;--dur:12.3s;--del:-4.5s;--sway:16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:90%;--sz:12px;--dur:13.7s;--del:-10.4s;--sway:-15px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:94%;--sz:10px;--dur:11.5s;--del:-7.0s;--sway:14px;--op:0.8;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:16%;--sz:10px;--dur:15.2s;--del:-14.3s;--sway:-14px;--op:0.72;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#e04b7a" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:36%;--sz:11px;--dur:14.9s;--del:-13.2s;--sway:16px;--op:0.74;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#ec6d96" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:56%;--sz:12px;--dur:15.4s;--del:-15.0s;--sway:-18px;--op:0.72;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f49bb7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:76%;--sz:10px;--dur:14.3s;--del:-12.8s;--sway:15px;--op:0.76;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#d93d6d" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+                <span class="pink-petal" style="--x:88%;--sz:11px;--dur:13.1s;--del:-12.0s;--sway:-16px;--op:0.78;"><svg viewBox="0 0 20 26" fill="none"><path d="M10 1 C15 6 19 13 15 21 C12 25 8 25 5 21 C1 13 5 6 10 1 Z" fill="#f7b2c7" fill-opacity="0.9"/><path d="M10 3 C11.5 9 11.5 16 10 22" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.8" stroke-linecap="round"/></svg></span>
+              </div>
+              <div class="slide-text-layer wedding-overlay">
+                <p class="wedding-title">7 Vachan</p>
+                <p class="wedding-subtitle">(Phera)</p>
+                <div class="ornament-rule wedding-divider" aria-hidden="true"></div>
+                <p class="wedding-date">27th Feb</p>
+                <p class="wedding-time">06:30 PM onwards</p>
+                <p class="wedding-dinner">Followed by dinner</p>
+                <p class="wedding-chovihar">(Chovihar)</p>
+              </div>
+            </div>
+
+            <div class="scroll-slide slide-rsvp" data-slide="9">
+              <img src="assets/slide_09_rsvp.jpg" alt="Sterling Ooty Fern Hill resort nestled in the misty Nilgiri hills" />
+              <div class="slide-text-layer rsvp-overlay" id="rsvpPanel">
+                <p class="rsvp-title">RSVP</p>
+                <p class="rsvp-subtitle">Be part of our special moments</p>
+                <div class="ornament-rule rsvp-divider" aria-hidden="true"></div>
+                <div class="rsvp-controls">
+                  <input type="text" class="rsvp-input" id="rsvpNameInput" placeholder="Enter your name..." maxlength="40" autocomplete="name" aria-label="Enter your name to RSVP" />
+                  <button type="button" class="rsvp-btn rsvp-btn-primary" id="confirmRsvpBtn">
+                    <span>Confirm RSVP</span>
+                  </button>
+                  <button type="button" class="rsvp-btn rsvp-btn-secondary" id="saveCalendarBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Save to Calendar</span>
+                  </button>
+                  <a class="rsvp-btn rsvp-btn-secondary" id="getLocationBtn" href="https://www.google.com/maps/search/?api=1&query=Sterling+Ooty+Fern+Hill+Ooty" target="_blank" rel="noopener noreferrer">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Get Location</span>
+                  </a>
+                  <p class="rsvp-feedback" id="rsvpFeedback" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <button type="button" class="music-toggle" id="musicToggleBtn" aria-label="Mute background music" aria-pressed="false" title="Mute / Unmute music">
+        <svg class="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <div class="gate-overlay" id="gateOverlay" aria-label="Wedding invitation cover">
+
+        <div class="gate-panel gate-left" aria-hidden="true">
+          <img src="assets/cover_seal.jpg" alt="" />
+        </div>
+
+        <div class="gate-panel gate-right" aria-hidden="true">
+          <img src="assets/cover_seal.jpg" alt="" />
+        </div>
+
+        <div class="gate-cta-layer" id="gateTriggerArea" role="button" tabindex="0" aria-label="Open wedding invitation">
+          <div class="seal-ring" aria-hidden="true"></div>
+          <p class="gate-open-hint">Click to open</p>
+        </div>
+      </div>
+
+    </div>
+    <audio id="bgWeddingMusic" preload="metadata" loop playsinline src="assets/aaj_sajeya.mp3"></audio>
+  </main>
+
+  <script>
+    (function () {
+      const inviteFrame = document.getElementById('inviteFrame');
+      const gateTriggerArea = document.getElementById('gateTriggerArea');
+      const scrollContainer = document.getElementById('scrollContainer');
+      const scrollBadgeBtn = document.getElementById('scrollBadgeBtn');
+      const slides = Array.from(scrollContainer.querySelectorAll('.scroll-slide'));
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const AUTO_SCROLL_PX_PER_SEC = 50;
+      const AUTO_RESUME_DELAY_MS = 1500;
+
+      let isOpen = false;
+      let autoScrollActive = false;
+      let isUserTouching = false;
+      let isRsvpFocused = false;
+      let audioCtx = null;
+      let unlockTimer = null;
+      let crestHideTimer = null;
+      let autoStartTimer = null;
+      let resumeTimer = null;
+      let scrollRafId = null;
+      let lastScrollTs = 0;
+      let exactScrollTop = 0;
+
+      function prepareLineByLineReveal() {
+        slides.forEach(function (slide) {
+          const layer = slide.querySelector('.slide-text-layer');
+          if (!layer) return;
+          const items = Array.from(
+            layer.querySelectorAll('p, .ornament-rule, .couple-name-primary, .couple-amp, .rsvp-input, .rsvp-btn')
+          );
+          const seen = [];
+          items.forEach(function (el) {
+            if (seen.indexOf(el) === -1 && !el.classList.contains('rsvp-feedback')) {
+              seen.push(el);
+            }
+          });
+          const stepMs = seen.length > 9 ? 130 : 210;
+          seen.forEach(function (el, idx) {
+            el.classList.add('reveal-line');
+            el.style.setProperty('--line-delay', (idx * stepMs) + 'ms');
+          });
+        });
+      }
+
+      function syncFrameHeight() {
+        const h = inviteFrame.clientHeight || window.innerHeight;
+        const w = inviteFrame.clientWidth || Math.min(window.innerWidth, 430);
+        if (h > 0) inviteFrame.style.setProperty('--frame-h', h + 'px');
+        if (w > 0) inviteFrame.style.setProperty('--frame-w', w + 'px');
+      }
+
+      const bgMusic = document.getElementById('bgWeddingMusic');
+      const MUSIC_TARGET_VOL = 0.85;
+      let musicStarted = false;
+      let fadeIntervalId = null;
+
+      function fadeInMusic(durationMs) {
+        if (!bgMusic) return;
+        if (fadeIntervalId) {
+          clearInterval(fadeIntervalId);
+          fadeIntervalId = null;
+        }
+        const steps = Math.max(1, Math.round(durationMs / 60));
+        let step = 0;
+        try {
+          bgMusic.volume = 0;
+        } catch (err) {
+          return;
+        }
+        fadeIntervalId = setInterval(function () {
+          step += 1;
+          const v = Math.min(MUSIC_TARGET_VOL, (step / steps) * MUSIC_TARGET_VOL);
+          try {
+            bgMusic.volume = v;
+          } catch (err) {
+            clearInterval(fadeIntervalId);
+            fadeIntervalId = null;
+            return;
+          }
+          if (step >= steps) {
+            clearInterval(fadeIntervalId);
+            fadeIntervalId = null;
+          }
+        }, 60);
+      }
+
+      function startWeddingMusic() {
+        if (!bgMusic || musicStarted) return;
+        musicStarted = true;
+        try {
+          bgMusic.currentTime = 0;
+          bgMusic.volume = MUSIC_TARGET_VOL;
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        } catch (err) {
+        }
+      }
+
+      if (bgMusic) {
+        bgMusic.addEventListener('ended', function () {
+          if (!musicStarted) return;
+          setTimeout(function () {
+            if (!musicStarted) return;
+            try {
+              bgMusic.currentTime = 0;
+              bgMusic.volume = 0;
+              const p = bgMusic.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(function () {});
+              }
+              fadeInMusic(1000);
+            } catch (err) {
+            }
+          }, 120);
+        });
+      }
+
+      function updateSlideVisibility() {
+        const containerRect = scrollContainer.getBoundingClientRect();
+        const slideTriggerLine = containerRect.bottom - containerRect.height * 0.14;
+        const textTriggerLine = containerRect.bottom - containerRect.height * 0.56;
+        slides.forEach(function (slide) {
+          const r = slide.getBoundingClientRect();
+          if (r.top < slideTriggerLine) {
+            slide.classList.add('is-visible');
+          }
+          if (r.top < textTriggerLine && r.bottom > containerRect.top + containerRect.height * 0.15) {
+            slide.classList.add('is-text-revealed');
+          } else if (r.top > containerRect.bottom + 40 || r.bottom < containerRect.top - 40) {
+            slide.classList.remove('is-text-revealed');
+          }
+          const inView = r.bottom > containerRect.top - 60 && r.top < containerRect.bottom + 60;
+          slide.classList.toggle('is-in-view', inView);
+        });
+        inviteFrame.classList.toggle('is-scrolled', scrollContainer.scrollTop > 40);
+      }
+
+      function pauseAutoScroll() {
+        autoScrollActive = false;
+        if (scrollRafId) {
+          cancelAnimationFrame(scrollRafId);
+          scrollRafId = null;
+        }
+      }
+
+      function scheduleAutoResume() {
+        if (resumeTimer) clearTimeout(resumeTimer);
+        if (!isOpen || prefersReducedMotion || isRsvpFocused) return;
+        resumeTimer = setTimeout(function () {
+          if (!isOpen || isUserTouching || isRsvpFocused || prefersReducedMotion) return;
+          const maxScroll = scrollContainer.scrollHeight - scrollContainer.clientHeight;
+          if (scrollContainer.scrollTop < maxScroll - 2) {
+            startAutoScroll();
+          }
+        }, AUTO_RESUME_DELAY_MS);
+      }
+
+      function stepAutoScroll(ts) {
+        if (!autoScrollActive || !isOpen || isUserTouching) {
+          scrollRafId = null;
+          return;
+        }
+        const dt = lastScrollTs ? Math.min(0.05, (ts - lastScrollTs) / 1000) : 0.016;
+        lastScrollTs = ts;
+
+        const maxScroll = scrollContainer.scrollHeight - scrollContainer.clientHeight;
+        if (exactScrollTop >= maxScroll - 1) {
+          scrollContainer.scrollTop = maxScroll;
+          updateSlideVisibility();
+          pauseAutoScroll();
+          return;
+        }
+
+        if (Math.abs(scrollContainer.scrollTop - exactScrollTop) > 4) {
+          pauseAutoScroll();
+          scheduleAutoResume();
+          return;
+        }
+        exactScrollTop += AUTO_SCROLL_PX_PER_SEC * dt;
+        scrollContainer.scrollTop = Math.round(exactScrollTop);
+        updateSlideVisibility();
+        scrollRafId = requestAnimationFrame(stepAutoScroll);
+      }
+
+      function startAutoScroll() {
+        if (!isOpen || prefersReducedMotion) return;
+        const maxScroll = scrollContainer.scrollHeight - scrollContainer.clientHeight;
+        if (scrollContainer.scrollTop >= maxScroll - 2) return;
+        exactScrollTop = scrollContainer.scrollTop;
+        autoScrollActive = true;
+        lastScrollTs = 0;
+        if (scrollRafId) cancelAnimationFrame(scrollRafId);
+        scrollRafId = requestAnimationFrame(stepAutoScroll);
+      }
+
+      scrollContainer.addEventListener('touchstart', function () {
+        isUserTouching = true;
+        if (resumeTimer) clearTimeout(resumeTimer);
+        pauseAutoScroll();
+      }, { passive: true });
+
+      scrollContainer.addEventListener('touchend', function () {
+        isUserTouching = false;
+        scheduleAutoResume();
+      }, { passive: true });
+
+      scrollContainer.addEventListener('touchcancel', function () {
+        isUserTouching = false;
+        scheduleAutoResume();
+      }, { passive: true });
+
+      scrollContainer.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') {
+          isUserTouching = true;
+          if (resumeTimer) clearTimeout(resumeTimer);
+          pauseAutoScroll();
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerup', function (e) {
+        if (e.pointerType === 'mouse' && isUserTouching) {
+          isUserTouching = false;
+          scheduleAutoResume();
+        }
+      }, { passive: true });
+
+      scrollContainer.addEventListener('wheel', function () {
+        pauseAutoScroll();
+        scheduleAutoResume();
+      }, { passive: true });
+
+      scrollBadgeBtn.addEventListener('click', function () {
+        if (!isOpen) return;
+        pauseAutoScroll();
+        const target = slides[1] ? slides[1].offsetTop : inviteFrame.clientHeight;
+        scrollContainer.scrollTo({ top: target, behavior: 'smooth' });
+        scheduleAutoResume();
+      });
+
+      function openGates() {
+        if (isOpen) return;
+        isOpen = true;
+        syncFrameHeight();
+        startWeddingMusic();
+        scrollContainer.scrollTop = 0;
+        exactScrollTop = 0;
+        slides.forEach(function (slide, idx) {
+          slide.classList.toggle('is-visible', idx === 0);
+          slide.classList.toggle('is-text-revealed', idx === 0);
+        });
+        updateSlideVisibility();
+        inviteFrame.classList.add('is-open');
+
+        if (unlockTimer) clearTimeout(unlockTimer);
+        if (crestHideTimer) clearTimeout(crestHideTimer);
+        if (autoStartTimer) clearTimeout(autoStartTimer);
+        if (resumeTimer) clearTimeout(resumeTimer);
+
+        if (prefersReducedMotion) {
+          inviteFrame.classList.add('is-showing-hero-text', 'is-scrollable');
+          return;
+        }
+
+        inviteFrame.classList.add('is-showing-crest');
+
+        unlockTimer = setTimeout(function () {
+          inviteFrame.classList.add('is-scrollable');
+          updateSlideVisibility();
+        }, 1800);
+
+        crestHideTimer = setTimeout(function () {
+          if (!isOpen) return;
+          inviteFrame.classList.remove('is-showing-crest');
+          setTimeout(function () {
+            if (!isOpen) return;
+            inviteFrame.classList.add('is-showing-hero-text');
+          }, 900);
+        }, 4400);
+
+        autoStartTimer = setTimeout(function () {
+          if (isOpen && !isUserTouching) {
+            inviteFrame.classList.remove('is-showing-crest');
+            inviteFrame.classList.add('is-showing-hero-text', 'is-scrollable');
+            startAutoScroll();
+          }
+        }, 9500);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && isOpen) {
+          syncFrameHeight();
+          if (!inviteFrame.classList.contains('is-showing-hero-text')) {
+            inviteFrame.classList.remove('is-showing-crest');
+            inviteFrame.classList.add('is-showing-hero-text', 'is-scrollable');
+          }
+          updateSlideVisibility();
+        }
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (!isOpen || isRsvpFocused) return;
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '].indexOf(e.key) !== -1) {
+          pauseAutoScroll();
+          scheduleAutoResume();
+        }
+      });
+
+      gateTriggerArea.addEventListener('click', openGates);
+      gateTriggerArea.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGates();
+        }
+      });
+
+      const rsvpNameInput = document.getElementById('rsvpNameInput');
+      const confirmRsvpBtn = document.getElementById('confirmRsvpBtn');
+      const saveCalendarBtn = document.getElementById('saveCalendarBtn');
+      const rsvpFeedback = document.getElementById('rsvpFeedback');
+      const RSVP_STORAGE_KEY = 'kp_wedding_rsvp_guests_v1';
+      let feedbackTimer = null;
+
+      function showRsvpFeedback(msg) {
+        if (!rsvpFeedback) return;
+        rsvpFeedback.textContent = msg;
+        rsvpFeedback.classList.add('is-visible');
+        if (feedbackTimer) clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(function () {
+          rsvpFeedback.classList.remove('is-visible');
+        }, 4000);
+      }
+
+      function handleConfirmRsvp() {
+        if (!rsvpNameInput) return;
+        const cleaned = rsvpNameInput.value.trim().replace(/\s+/g, ' ');
+        if (!cleaned) {
+          showRsvpFeedback('Please enter your name to RSVP.');
+          rsvpNameInput.focus();
+          return;
+        }
+        try {
+          const existing = JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY) || '[]');
+          const list = Array.isArray(existing) ? existing : [];
+          list.unshift({ name: cleaned, at: new Date().toISOString() });
+          localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+        }
+        rsvpNameInput.value = '';
+        showRsvpFeedback('Thank you, ' + cleaned + '! Your RSVP is noted.');
+      }
+
+      function handleSaveCalendar() {
+        const icsLines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//PRATHAM & KHUSHI Wedding//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          'UID:pratham-khushi-wedding-2027@kpwedding',
+          'DTSTAMP:20261212T120000Z',
+          'DTSTART:20270226T083000Z',
+          'DTEND:20270227T173000Z',
+          'SUMMARY:PRATHAM & KHUSHI Wedding Celebrations',
+          'LOCATION:Sterling Ooty Fern Hill, Ooty',
+          'DESCRIPTION:26th Feb 2027: The Grand Gala (Carnival) 2:00 PM & The Melody of Love (Sangeet) 6:30 PM. 27th Feb 2027: The Mama\'s Blessing (Myra) 9:30 AM, Band Baaja Baarat 2:30 PM, The Eternal Exchange (Varmala) 5:30 PM, Samdhi Milan 6:00 PM, 7 Vachan (Phera) 6:30 PM onwards.',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        try {
+          const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'PRATHAM_and_KHUSHI_Wedding.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          showRsvpFeedback('Wedding calendar invite downloaded.');
+        } catch (err) {
+          showRsvpFeedback('26th & 27th Feb 2027 — Sterling Ooty Fern Hill.');
+        }
+      }
+
+      if (rsvpNameInput) {
+        rsvpNameInput.addEventListener('focus', function () {
+          isRsvpFocused = true;
+          if (resumeTimer) clearTimeout(resumeTimer);
+          pauseAutoScroll();
+        });
+        rsvpNameInput.addEventListener('blur', function () {
+          isRsvpFocused = false;
+        });
+        rsvpNameInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleConfirmRsvp();
+          }
+        });
+      }
+
+      if (confirmRsvpBtn) {
+        confirmRsvpBtn.addEventListener('click', function () {
+          pauseAutoScroll();
+          handleConfirmRsvp();
+        });
+      }
+
+      if (saveCalendarBtn) {
+        saveCalendarBtn.addEventListener('click', function () {
+          pauseAutoScroll();
+          handleSaveCalendar();
+        });
+      }
+
+      scrollContainer.addEventListener('scroll', updateSlideVisibility, { passive: true });
+      window.addEventListener('resize', syncFrameHeight);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          pauseAutoScroll();
+          if (bgMusic && !bgMusic.paused) bgMusic.pause();
+        } else if (isOpen) {
+          if (bgMusic && musicStarted && bgMusic.paused) {
+            const p = bgMusic.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        }
+      });
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      if (musicToggleBtn && bgMusic) {
+        musicToggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          bgMusic.muted = !bgMusic.muted;
+          musicToggleBtn.classList.toggle('is-muted', bgMusic.muted);
+          musicToggleBtn.setAttribute('aria-pressed', bgMusic.muted ? 'true' : 'false');
+          musicToggleBtn.setAttribute('aria-label', bgMusic.muted ? 'Unmute background music' : 'Mute background music');
+        });
+      }
+
+      prepareLineByLineReveal();
+      syncFrameHeight();
+      updateSlideVisibility();
+    })();
+  </script>
+</body>
+</html>
