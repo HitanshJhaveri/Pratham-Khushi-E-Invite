@@ -1,0 +1,22 @@
+{
+  "name": "Pratham & Khushi — Wedding Invitation",
+  "short_name": "Pratham & Khushi",
+  "description": "26th & 27th February 2027 • Sterling Ooty Fern Hill",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14110f",
+  "theme_color": "#14110f",
+  "icons": [
+    {
+      "src": "assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
