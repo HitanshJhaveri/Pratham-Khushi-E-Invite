@@ -25,7 +25,7 @@
 
       --gate-duration: 4200ms;
       --gate-ease: cubic-bezier(0.25, 0.46, 0.35, 1);
-      --frame-h: 100dvh;
+      --frame-h: 100vh;
       --frame-w: 100vw;
     }
 
@@ -39,22 +39,17 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      overscroll-behavior: none;
       background-color: var(--bg-stage);
       color: var(--ivory);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
     }
 
     .viewport-shell {
-      width: 100%;
       width: 100vw;
       height: 100vh;
-      height: 100svh;
       height: 100dvh;
       display: flex;
       align-items: center;
@@ -69,12 +64,10 @@
       position: relative;
       width: 100%;
       height: 100vh;
-      height: 100svh;
       height: 100dvh;
       overflow: hidden;
       background: var(--ivory);
       isolation: isolate;
-      touch-action: manipulation;
     }
 
     @media (min-width: 520px) {
@@ -101,10 +94,8 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      transform: scale(0.95) translateZ(0);
+      transform: scale(0.95);
       opacity: 0.45;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
       transition:
         transform var(--gate-duration) var(--gate-ease),
@@ -136,6 +127,7 @@
     }
 
     .scroll-stack {
+      position: relative;
       display: flex;
       flex-direction: column;
       width: 100%;
@@ -145,17 +137,14 @@
     .scroll-slide {
       position: relative;
       width: 100%;
-      height: 100dvh;
+      height: 100vh;
       height: var(--frame-h);
       flex: 0 0 auto;
       line-height: 0;
       overflow: hidden;
-      contain: layout style paint;
       background: var(--ivory);
       opacity: 0.92;
       transform: translate3d(0, 14px, 0);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       transition:
         opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
         transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -205,11 +194,13 @@
 
     .reveal-line {
       opacity: 0;
-      transform: translate3d(0, 24px, 0) scale(0.98);
-      will-change: transform, opacity;
+      transform: translate3d(0, 32px, 0) scale(0.96);
+      filter: blur(5px);
+      will-change: transform, opacity, filter;
       transition:
-        opacity 950ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms),
-        transform 1050ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms);
+        opacity 1050ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms),
+        transform 1150ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms),
+        filter 1000ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms);
     }
 
     .ornament-rule.reveal-line {
@@ -221,6 +212,7 @@
     .invite-frame.is-showing-hero-text .hero-sky-overlay .reveal-line {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0px);
     }
 
     .scroll-slide.is-text-revealed .slide-text-layer:not(.hero-sky-overlay) .ornament-rule.reveal-line,
@@ -941,29 +933,13 @@
       text-shadow: 0 1px 10px rgba(255, 248, 238, 0.94);
     }
 
-    /* SLIDE 8 — 7 VACHAN (PHERA) */
-    .slide-wedding::before {
-      content: '';
-      position: absolute;
-      top: 19%;
-      left: 14%;
-      right: 14%;
-      height: 41%;
-      background: radial-gradient(
-        ellipse 82% 72% at 50% 48%,
-        rgba(255, 246, 234, 0.64) 0%,
-        rgba(255, 246, 234, 0.34) 58%,
-        rgba(255, 246, 234, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 2;
-    }
+    /* SLIDE 8 — 7 VACHAN (PHERA) — uses full artwork with baked typography */
 
     .wedding-overlay {
-      top: 21.5%;
-      left: 16%;
-      right: 16%;
-      height: 37%;
+      top: 23%;
+      left: 19%;
+      right: 19%;
+      height: 33%;
       justify-content: center;
       padding: 0 1%;
     }
@@ -971,94 +947,195 @@
     .wedding-title {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: clamp(28px, calc(var(--frame-w) * 0.076), 34px);
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
-      color: var(--ink-royal-primary);
-      line-height: 1.1;
+      font-size: clamp(32px, calc(var(--frame-w) * 0.088), 40px);
+      letter-spacing: 0.05em;
+      padding-left: 0.05em;
+      color: #82081b;
+      line-height: 1.08;
       white-space: nowrap;
-      text-shadow: 0 1px 12px rgba(255, 246, 234, 0.92);
     }
 
     .wedding-subtitle {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(17.5px, calc(var(--frame-w) * 0.047), 20.5px);
-      letter-spacing: 0.06em;
-      padding-left: 0.06em;
-      color: var(--ink-royal-gold);
-      margin-top: calc(var(--frame-h) * 0.008);
+      font-size: clamp(20px, calc(var(--frame-w) * 0.054), 24px);
+      letter-spacing: 0.04em;
+      padding-left: 0.04em;
+      color: #6a6225;
+      margin-top: calc(var(--frame-h) * 0.006);
       line-height: 1.2;
       white-space: nowrap;
-      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.92);
     }
 
     .wedding-divider {
-      width: 44px;
-      background: linear-gradient(90deg, transparent, rgba(122, 83, 26, 0.58), transparent);
-      margin: calc(var(--frame-h) * 0.02) 0;
+      width: 56px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(106, 98, 37, 0.85), transparent);
+      margin: calc(var(--frame-h) * 0.022) 0;
     }
 
     .wedding-date {
       font-family: var(--font-sans);
       font-weight: 500;
-      font-size: clamp(12.2px, calc(var(--frame-w) * 0.0325), 14px);
-      letter-spacing: 0.14em;
-      padding-left: 0.14em;
-      color: var(--ink-royal-primary);
+      font-size: clamp(13.5px, calc(var(--frame-w) * 0.036), 16px);
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      color: #850819;
       line-height: 1.36;
       white-space: nowrap;
-      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
     }
 
     .wedding-time {
       font-family: var(--font-sans);
       font-weight: 500;
-      font-size: clamp(11.4px, calc(var(--frame-w) * 0.0305), 13px);
-      letter-spacing: 0.11em;
-      padding-left: 0.11em;
-      color: var(--ink-royal-gold);
-      margin-top: calc(var(--frame-h) * 0.006);
+      font-size: clamp(12.2px, calc(var(--frame-w) * 0.0325), 14.5px);
+      letter-spacing: 0.09em;
+      padding-left: 0.09em;
+      color: #6b6223;
+      margin-top: calc(var(--frame-h) * 0.009);
       line-height: 1.36;
       white-space: nowrap;
-      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
     }
 
     .wedding-dinner {
       font-family: var(--font-sans);
       font-weight: 500;
-      font-size: clamp(11.8px, calc(var(--frame-w) * 0.0315), 13.5px);
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
-      color: var(--ink-royal-body);
-      margin-top: calc(var(--frame-h) * 0.019);
+      font-size: clamp(12.8px, calc(var(--frame-w) * 0.034), 15px);
+      letter-spacing: 0.09em;
+      padding-left: 0.09em;
+      color: #850819;
+      margin-top: calc(var(--frame-h) * 0.021);
       line-height: 1.36;
       white-space: nowrap;
-      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
     }
 
     .wedding-chovihar {
       font-family: var(--font-sans);
       font-weight: 500;
-      font-size: clamp(11.4px, calc(var(--frame-w) * 0.0305), 13px);
-      letter-spacing: 0.11em;
-      padding-left: 0.11em;
-      color: var(--ink-royal-gold);
-      margin-top: calc(var(--frame-h) * 0.005);
+      font-size: clamp(12.8px, calc(var(--frame-w) * 0.034), 15px);
+      letter-spacing: 0.09em;
+      padding-left: 0.09em;
+      color: #6a6025;
+      margin-top: calc(var(--frame-h) * 0.008);
       line-height: 1.36;
       white-space: nowrap;
-      text-shadow: 0 1px 10px rgba(255, 246, 234, 0.94);
     }
 
-    /* SLIDE 9 — STERLING RESORT RSVP (FITTED CLEANLY IN UPPER PASTEL SKY ABOVE RESORT) */
+    /* SLIDE 9 — FAMILY BLESSINGS & WARM REGARDS (UPPER PARCHMENT ABOVE FAMILY ILLUSTRATION) */
+    .blessings-overlay {
+      top: 5%;
+      left: 5.2%;
+      right: 5.2%;
+      height: 60.2%;
+      justify-content: center;
+      gap: calc(var(--frame-h) * 0.0085);
+      padding: 0 1%;
+    }
+
+    .blessings-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .blessings-heading {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(13.5px, calc(var(--frame-w) * 0.0365), 16px);
+      letter-spacing: 0.015em;
+      color: #5d161b;
+      line-height: 1.18;
+      margin-bottom: calc(var(--frame-h) * 0.003);
+    }
+
+    .blessings-line {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(9.4px, calc(var(--frame-w) * 0.0252), 11.2px);
+      letter-spacing: 0.005em;
+      color: #2b221b;
+      line-height: 1.38;
+    }
+
+    .blessings-divider {
+      width: 34px;
+      background: linear-gradient(90deg, transparent, rgba(168, 128, 56, 0.72), transparent);
+      margin: calc(var(--frame-h) * 0.002) 0;
+    }
+
+    .blessings-cols {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      column-gap: calc(var(--frame-w) * 0.024);
+      align-items: stretch;
+      margin: calc(var(--frame-h) * 0.004) 0;
+    }
+
+    .blessings-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(var(--frame-h) * 0.014);
+    }
+
+    .blessings-col-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .blessings-vrule {
+      width: 1px;
+      background: linear-gradient(180deg, rgba(168, 128, 56, 0.14), rgba(168, 128, 56, 0.65) 14%, rgba(168, 128, 56, 0.65) 86%, rgba(168, 128, 56, 0.14));
+      opacity: 0;
+      transform: scaleY(0);
+      transform-origin: center top;
+      transition:
+        opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1) 700ms,
+        transform 1150ms cubic-bezier(0.22, 1, 0.36, 1) 700ms;
+    }
+
+    .scroll-slide.is-text-revealed .blessings-vrule {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .blessings-welcome {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(13px, calc(var(--frame-w) * 0.0355), 15.6px);
+      letter-spacing: 0.01em;
+      color: var(--ink-olive);
+      line-height: 1.24;
+      margin-top: calc(var(--frame-h) * 0.002);
+    }
+
+    .blessings-footer {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(10.4px, calc(var(--frame-w) * 0.028), 12.4px);
+      letter-spacing: 0.025em;
+      color: #6b2323;
+      line-height: 1.3;
+    }
+
+    /* SLIDE 10 — STERLING RESORT RSVP (FITTED CLEANLY IN UPPER PASTEL SKY ABOVE RESORT) */
     .rsvp-overlay {
-      top: 8.5%;
+      top: 5.5%;
       left: 0;
       right: 0;
-      height: 48%;
+      height: 51%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      padding: 0 9%;
+      text-align: center;
+      padding: 0 8%;
       pointer-events: auto;
     }
 
@@ -1066,10 +1143,10 @@
       font-family: var(--font-serif);
       font-weight: 600;
       font-size: clamp(28px, calc(var(--frame-w) * 0.076), 34px);
-      letter-spacing: 0.14em;
-      padding-left: 0.14em;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
       color: var(--ink-forest);
-      line-height: 1.06;
+      line-height: 1.04;
       white-space: nowrap;
       text-shadow: 0 1px 12px rgba(255, 253, 248, 0.94);
     }
@@ -1081,40 +1158,120 @@
       letter-spacing: 0.15em;
       padding-left: 0.15em;
       color: var(--ink-gold);
-      margin-top: calc(var(--frame-h) * 0.006);
+      margin-top: calc(var(--frame-h) * 0.005);
       line-height: 1.3;
       white-space: nowrap;
       text-transform: uppercase;
       text-shadow: 0 1px 10px rgba(255, 253, 248, 0.94);
     }
 
+    .rsvp-date {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(13.5px, calc(var(--frame-w) * 0.036), 16px);
+      letter-spacing: 0.08em;
+      color: var(--ink-forest);
+      margin-top: calc(var(--frame-h) * 0.004);
+      margin-bottom: calc(var(--frame-h) * 0.004);
+      line-height: 1.25;
+      white-space: nowrap;
+      text-shadow: 0 1px 12px rgba(255, 253, 248, 0.96);
+    }
+
     .rsvp-divider {
-      width: 40px;
-      background: linear-gradient(90deg, transparent, rgba(116, 86, 34, 0.55), transparent);
-      margin: calc(var(--frame-h) * 0.013) 0;
+      width: 52px;
+      background: linear-gradient(90deg, transparent, rgba(116, 86, 34, 0.58), transparent);
+      margin: calc(var(--frame-h) * 0.009) auto;
+    }
+
+    .slide-rsvp .rsvp-countdown.reveal-line,
+    .slide-rsvp .rsvp-date.reveal-line {
+      transform: translate3d(0, 26px, 0) scale(0.86);
+      transition:
+        opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms),
+        transform 1050ms cubic-bezier(0.22, 1.16, 0.36, 1) var(--line-delay, 0ms),
+        filter 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms);
+    }
+
+    .rsvp-countdown {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      justify-items: center;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: calc(var(--frame-h) * 0.003) 0;
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 46px;
+    }
+
+    .countdown-num {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(31px, calc(var(--frame-w) * 0.09), 39px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #16260d;
+      text-shadow:
+        0 2px 14px rgba(255, 253, 248, 0.98),
+        0 0 6px rgba(255, 253, 248, 0.95);
+    }
+
+    .countdown-label {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: clamp(7.8px, calc(var(--frame-w) * 0.021), 9.2px);
+      letter-spacing: 0.18em;
+      padding-left: 0.18em;
+      text-transform: uppercase;
+      color: #6d4d18;
+      margin-top: 4px;
+      line-height: 1.1;
+      text-shadow: 0 1px 10px rgba(255, 253, 248, 0.96);
+    }
+
+    .countdown-sep {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(22px, calc(var(--frame-w) * 0.064), 28px);
+      line-height: 1;
+      color: rgba(116, 86, 34, 0.82);
+      transform: translateY(-7px);
+      text-shadow: 0 1px 10px rgba(255, 253, 248, 0.96);
+      user-select: none;
     }
 
     .rsvp-controls {
       width: 100%;
-      max-width: 286px;
+      max-width: 274px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: calc(var(--frame-h) * 0.01);
+      gap: calc(var(--frame-h) * 0.009);
     }
 
     .rsvp-input {
       width: 100%;
-      height: clamp(38px, calc(var(--frame-w) * 0.095), 42px);
+      height: clamp(34px, calc(var(--frame-w) * 0.088), 38px);
       padding: 0 16px;
       border-radius: 999px;
       border: 1px solid rgba(116, 86, 34, 0.42);
-      background: rgba(255, 253, 249, 0.94);
+      background: rgba(255, 253, 249, 0.92);
       color: var(--ink-forest);
       font-family: var(--font-sans);
-      font-size: 16px;
-      -webkit-appearance: none;
-      appearance: none;
+      font-size: clamp(11px, calc(var(--frame-w) * 0.0295), 12.5px);
       font-weight: 400;
       text-align: center;
       outline: none;
@@ -1200,8 +1357,8 @@
     /* SUBTLE TOP-RIGHT MUSIC MUTE / UNMUTE BUTTON */
     .music-toggle {
       position: absolute;
-      top: calc(14px + env(safe-area-inset-top, 0px));
-      right: calc(14px + env(safe-area-inset-right, 0px));
+      top: 14px;
+      right: 14px;
       z-index: 15;
       width: 36px;
       height: 36px;
@@ -1254,7 +1411,7 @@
     /* ROTATING SCROLL DOWN BADGE ON SLIDE 1 */
     .scroll-badge {
       position: absolute;
-      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      bottom: 24px;
       left: 50%;
       transform: translate3d(-50%, 10px, 0);
       z-index: 6;
@@ -1335,11 +1492,9 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 50.25%;
+      width: 50.2%;
       overflow: hidden;
       will-change: transform;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       z-index: 2;
       transition: transform var(--gate-duration) var(--gate-ease);
     }
@@ -1470,24 +1625,59 @@
       z-index: 2;
     }
 
-    /* SLIDE 1 — CONTINUOUS LOOPING PASTEL BUTTERFLIES (OPPOSITE DIRECTIONS) */
+    /* SLIDES 1 & 2 — ORGANIC ROAMING & CROSS-SLIDE MIGRATING PASTEL BUTTERFLIES */
+    .bf-bridge-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(var(--frame-h) * 2);
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .bf-bridge-layer:not(.is-in-view) * {
+      animation-play-state: paused !important;
+    }
+
     .butterfly-wrap {
       position: absolute;
-      top: var(--by, 24%);
-      width: var(--bsz, 24px);
-      height: var(--bsz, 24px);
+      top: var(--by, 60%);
+      left: var(--bx, 0%);
+      width: var(--bsz, 34px);
+      height: var(--bsz, 34px);
       opacity: 0;
       will-change: transform, opacity;
     }
 
-    .butterfly-ltr {
+    /* Slide 1 & Slide 2 local organic roaming paths */
+    .bf-roam-a {
       left: -12%;
-      animation: butterflyCrossLTR var(--bdur, 14s) linear var(--bdel, 0s) infinite;
+      animation: bfRoamA var(--bdur, 16s) ease-in-out var(--bdel, 0s) infinite;
     }
 
-    .butterfly-rtl {
-      right: -12%;
-      animation: butterflyCrossRTL var(--bdur, 15s) linear var(--bdel, 0s) infinite;
+    .bf-roam-b {
+      left: 104%;
+      animation: bfRoamB var(--bdur, 17s) ease-in-out var(--bdel, 0s) infinite;
+    }
+
+    .bf-roam-c {
+      left: -10%;
+      animation: bfRoamC var(--bdur, 18.5s) ease-in-out var(--bdel, 0s) infinite;
+    }
+
+    /* Slide 1 -> Slide 2 migrating paths (coordinates relative to 2-slide bridge layer) */
+    .bf-migrate-left {
+      left: 0;
+      top: 0;
+      animation: bfMigrateLeft var(--bdur, 22s) ease-in-out var(--bdel, 0s) infinite;
+    }
+
+    .bf-migrate-right {
+      left: 0;
+      top: 0;
+      animation: bfMigrateRight var(--bdur, 23.5s) ease-in-out var(--bdel, 0s) infinite;
     }
 
     .butterfly-bob {
@@ -1495,10 +1685,10 @@
       height: 100%;
       display: block;
       will-change: transform;
-      animation: butterflyBob 3.2s ease-in-out var(--bdel, 0s) infinite;
+      animation: butterflyBob 2.9s ease-in-out var(--bdel, 0s) infinite;
     }
 
-    .butterfly-rtl .butterfly-bob svg {
+    .bf-roam-b .butterfly-bob svg {
       transform: scaleX(-1);
     }
 
@@ -1512,42 +1702,170 @@
     .bf-wing-l {
       transform-box: fill-box;
       transform-origin: 100% 50%;
-      animation: wingFlapL var(--bflap, 0.62s) ease-in-out infinite alternate;
+      animation: wingFlapL var(--bflap, 0.56s) ease-in-out infinite alternate;
     }
 
     .bf-wing-r {
       transform-box: fill-box;
       transform-origin: 0% 50%;
-      animation: wingFlapR var(--bflap, 0.62s) ease-in-out infinite alternate;
+      animation: wingFlapR var(--bflap, 0.56s) ease-in-out infinite alternate;
     }
 
     @keyframes wingFlapL {
       0% { transform: scaleX(1) rotate(0deg); }
-      100% { transform: scaleX(0.32) rotate(8deg); }
+      100% { transform: scaleX(0.3) rotate(9deg); }
     }
 
     @keyframes wingFlapR {
       0% { transform: scaleX(1) rotate(0deg); }
-      100% { transform: scaleX(0.32) rotate(-8deg); }
+      100% { transform: scaleX(0.3) rotate(-9deg); }
     }
 
     @keyframes butterflyBob {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
-      50% { transform: translate3d(0, -14px, 0) rotate(5deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+      50% { transform: translate3d(0, -11px, 0) rotate(6deg); }
     }
 
-    @keyframes butterflyCrossLTR {
-      0% { transform: translate3d(0, 0, 0); opacity: 0; }
-      8% { opacity: 0.95; }
-      90% { opacity: 0.95; }
-      100% { transform: translate3d(calc(var(--frame-w) * 1.28), -26px, 0); opacity: 0; }
+    /* Graceful S-curve wander within a single slide (left to right with swoops) */
+    @keyframes bfRoamA {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(10deg);
+        opacity: 0;
+      }
+      8% { opacity: 0.94; }
+      26% {
+        transform: translate3d(calc(var(--frame-w) * 0.34), calc(var(--frame-h) * -0.055), 0) rotate(-14deg);
+      }
+      48% {
+        transform: translate3d(calc(var(--frame-w) * 0.62), calc(var(--frame-h) * 0.045), 0) rotate(18deg);
+      }
+      72% {
+        transform: translate3d(calc(var(--frame-w) * 0.84), calc(var(--frame-h) * -0.04), 0) rotate(-10deg);
+        opacity: 0.94;
+      }
+      92% { opacity: 0.9; }
+      100% {
+        transform: translate3d(calc(var(--frame-w) * 1.22), calc(var(--frame-h) * 0.02), 0) rotate(8deg);
+        opacity: 0;
+      }
     }
 
-    @keyframes butterflyCrossRTL {
-      0% { transform: translate3d(0, 0, 0); opacity: 0; }
-      8% { opacity: 0.95; }
-      90% { opacity: 0.95; }
-      100% { transform: translate3d(calc(var(--frame-w) * -1.28), -22px, 0); opacity: 0; }
+    /* Graceful S-curve wander within a single slide (right to left with swoops) */
+    @keyframes bfRoamB {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(-10deg);
+        opacity: 0;
+      }
+      8% { opacity: 0.94; }
+      28% {
+        transform: translate3d(calc(var(--frame-w) * -0.32), calc(var(--frame-h) * 0.05), 0) rotate(15deg);
+      }
+      54% {
+        transform: translate3d(calc(var(--frame-w) * -0.66), calc(var(--frame-h) * -0.05), 0) rotate(-14deg);
+      }
+      78% {
+        transform: translate3d(calc(var(--frame-w) * -0.92), calc(var(--frame-h) * 0.03), 0) rotate(10deg);
+        opacity: 0.94;
+      }
+      92% { opacity: 0.9; }
+      100% {
+        transform: translate3d(calc(var(--frame-w) * -1.24), calc(var(--frame-h) * -0.03), 0) rotate(-8deg);
+        opacity: 0;
+      }
+    }
+
+    /* Gentle figure-8 / arc wander inside Slide 1 greenery */
+    @keyframes bfRoamC {
+      0% {
+        transform: translate3d(0, calc(var(--frame-h) * 0.03), 0) rotate(12deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.92; }
+      30% {
+        transform: translate3d(calc(var(--frame-w) * 0.44), calc(var(--frame-h) * -0.07), 0) rotate(-16deg);
+      }
+      52% {
+        transform: translate3d(calc(var(--frame-w) * 0.28), calc(var(--frame-h) * 0.04), 0) rotate(-24deg);
+      }
+      76% {
+        transform: translate3d(calc(var(--frame-w) * 0.78), calc(var(--frame-h) * -0.02), 0) rotate(14deg);
+        opacity: 0.92;
+      }
+      92% { opacity: 0.86; }
+      100% {
+        transform: translate3d(calc(var(--frame-w) * 1.22), calc(var(--frame-h) * -0.06), 0) rotate(-8deg);
+        opacity: 0;
+      }
+    }
+
+    /* Cross-slide migration: Flutter around Slide 1 -> glide down left margin across seam -> flutter on Slide 2 hills */
+    @keyframes bfMigrateLeft {
+      0% {
+        transform: translate3d(calc(var(--frame-w) * -0.10), calc(var(--frame-h) * 0.62), 0) rotate(12deg);
+        opacity: 0;
+      }
+      6% { opacity: 0.94; }
+      20% {
+        transform: translate3d(calc(var(--frame-w) * 0.34), calc(var(--frame-h) * 0.57), 0) rotate(-10deg);
+      }
+      34% {
+        transform: translate3d(calc(var(--frame-w) * 0.60), calc(var(--frame-h) * 0.72), 0) rotate(24deg);
+      }
+      46% {
+        transform: translate3d(calc(var(--frame-w) * 0.16), calc(var(--frame-h) * 0.88), 0) rotate(36deg);
+      }
+      56% {
+        transform: translate3d(calc(var(--frame-w) * 0.08), calc(var(--frame-h) * 1.18), 0) rotate(22deg);
+      }
+      66% {
+        transform: translate3d(calc(var(--frame-w) * 0.14), calc(var(--frame-h) * 1.56), 0) rotate(18deg);
+      }
+      78% {
+        transform: translate3d(calc(var(--frame-w) * 0.48), calc(var(--frame-h) * 1.76), 0) rotate(-10deg);
+      }
+      90% {
+        transform: translate3d(calc(var(--frame-w) * 0.82), calc(var(--frame-h) * 1.84), 0) rotate(8deg);
+        opacity: 0.92;
+      }
+      100% {
+        transform: translate3d(calc(var(--frame-w) * 1.12), calc(var(--frame-h) * 1.78), 0) rotate(-6deg);
+        opacity: 0;
+      }
+    }
+
+    /* Cross-slide migration: Flutter around Slide 1 -> glide down right margin across seam -> flutter on Slide 2 hills */
+    @keyframes bfMigrateRight {
+      0% {
+        transform: translate3d(calc(var(--frame-w) * 1.08), calc(var(--frame-h) * 0.66), 0) rotate(-14deg);
+        opacity: 0;
+      }
+      6% { opacity: 0.94; }
+      20% {
+        transform: translate3d(calc(var(--frame-w) * 0.62), calc(var(--frame-h) * 0.59), 0) rotate(10deg);
+      }
+      34% {
+        transform: translate3d(calc(var(--frame-w) * 0.38), calc(var(--frame-h) * 0.76), 0) rotate(-22deg);
+      }
+      46% {
+        transform: translate3d(calc(var(--frame-w) * 0.78), calc(var(--frame-h) * 0.90), 0) rotate(-32deg);
+      }
+      56% {
+        transform: translate3d(calc(var(--frame-w) * 0.86), calc(var(--frame-h) * 1.22), 0) rotate(-20deg);
+      }
+      66% {
+        transform: translate3d(calc(var(--frame-w) * 0.80), calc(var(--frame-h) * 1.60), 0) rotate(-18deg);
+      }
+      78% {
+        transform: translate3d(calc(var(--frame-w) * 0.46), calc(var(--frame-h) * 1.78), 0) rotate(10deg);
+      }
+      90% {
+        transform: translate3d(calc(var(--frame-w) * 0.14), calc(var(--frame-h) * 1.86), 0) rotate(-8deg);
+        opacity: 0.92;
+      }
+      100% {
+        transform: translate3d(calc(var(--frame-w) * -0.14), calc(var(--frame-h) * 1.80), 0) rotate(6deg);
+        opacity: 0;
+      }
     }
 
     /* SLIDE 3 — CARNIVAL: RIGHT->LEFT BALLOON + RISING BOTTOM->TOP BALLOON + FALLING STARS */
@@ -1615,9 +1933,9 @@
     @keyframes balloonRise {
       0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0; }
       8% { opacity: 0.95; }
-      50% { transform: translate3d(-10px, calc(var(--frame-h) * -0.32), 0) scale(0.96); opacity: 0.95; }
+      50% { transform: translate3d(-10px, -32vh, 0) scale(0.96); opacity: 0.95; }
       90% { opacity: 0.92; }
-      100% { transform: translate3d(8px, calc(var(--frame-h) * -0.66), 0) scale(1); opacity: 0; }
+      100% { transform: translate3d(8px, -66vh, 0) scale(1); opacity: 0; }
     }
 
     .falling-star {
@@ -1647,14 +1965,14 @@
         opacity: var(--op, 0.88);
       }
       50% {
-        transform: translate3d(var(--drift, 14px), calc(var(--frame-h) * 0.5), 0) rotate(160deg) scale(1);
+        transform: translate3d(var(--drift, 14px), 50vh, 0) rotate(160deg) scale(1);
         opacity: var(--op, 0.88);
       }
       90% {
         opacity: 0.72;
       }
       100% {
-        transform: translate3d(calc(var(--drift, 14px) * -0.5), calc(var(--frame-h) * 1.02), 0) rotate(320deg) scale(0.75);
+        transform: translate3d(calc(var(--drift, 14px) * -0.5), 102vh, 0) rotate(320deg) scale(0.75);
         opacity: 0;
       }
     }
@@ -1700,8 +2018,8 @@
     @keyframes moteRise {
       0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
       18% { opacity: 0.78; }
-      55% { transform: translate3d(var(--drift, 14px), calc(var(--frame-h) * -0.28), 0) scale(1); opacity: 0.65; }
-      100% { transform: translate3d(calc(var(--drift, 14px) * -0.6), calc(var(--frame-h) * -0.58), 0) scale(0.45); opacity: 0; }
+      55% { transform: translate3d(var(--drift, 14px), -28vh, 0) scale(1); opacity: 0.65; }
+      100% { transform: translate3d(calc(var(--drift, 14px) * -0.6), -58vh, 0) scale(0.45); opacity: 0; }
     }
 
     /* SLIDE 5 — MYRA: REAL WATERCOLOR HANGING LOTUSES NATURALLY OPENING (>1.5S HOLD) & CLOSING */
@@ -1801,18 +2119,62 @@
         opacity: var(--op, 0.8);
       }
       35% {
-        transform: translate3d(var(--sway, 18px), calc(var(--frame-h) * 0.35), 0) rotate(115deg);
+        transform: translate3d(var(--sway, 18px), 35vh, 0) rotate(115deg);
         opacity: var(--op, 0.8);
       }
       70% {
-        transform: translate3d(calc(var(--sway, 18px) * -0.7), calc(var(--frame-h) * 0.72), 0) rotate(245deg);
+        transform: translate3d(calc(var(--sway, 18px) * -0.7), 72vh, 0) rotate(245deg);
         opacity: 0.74;
       }
       93% {
         opacity: 0.56;
       }
       100% {
-        transform: translate3d(calc(var(--sway, 18px) * 0.4), calc(var(--frame-h) * 1.03), 0) rotate(350deg);
+        transform: translate3d(calc(var(--sway, 18px) * 0.4), 103vh, 0) rotate(350deg);
+        opacity: 0;
+      }
+    }
+
+    /* SLIDE 9 — DELICATE FLOWER-POT BLOSSOM SHOWER (BEHIND BLESSINGS TEXT) */
+    .pot-flower {
+      position: absolute;
+      top: -6%;
+      left: var(--x, 50%);
+      width: var(--sz, 16px);
+      height: var(--sz, 16px);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: potFlowerShower var(--dur, 16s) linear var(--del, 0s) infinite;
+      filter: drop-shadow(0 1px 2px rgba(96, 62, 38, 0.12));
+    }
+
+    .pot-flower svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes potFlowerShower {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.92);
+        opacity: 0;
+      }
+      10% {
+        opacity: var(--op, 0.68);
+      }
+      36% {
+        transform: translate3d(var(--sway, 16px), calc(var(--frame-h) * 0.36), 0) rotate(95deg) scale(1);
+        opacity: var(--op, 0.68);
+      }
+      70% {
+        transform: translate3d(calc(var(--sway, 16px) * -0.65), calc(var(--frame-h) * 0.72), 0) rotate(205deg) scale(0.96);
+        opacity: calc(var(--op, 0.68) * 0.88);
+      }
+      92% {
+        opacity: calc(var(--op, 0.68) * 0.55);
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 16px) * 0.35), calc(var(--frame-h) * 1.05), 0) rotate(295deg) scale(0.9);
         opacity: 0;
       }
     }
@@ -1827,7 +2189,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       :root { --gate-duration: 600ms; }
-      .seal-ring, .scroll-badge-ring, .scroll-badge-arrow, .butterfly-wrap, .butterfly-bob, .bf-wing-l, .bf-wing-r, .carnival-balloon-mover, .carnival-balloon-bob, .carnival-balloon-riser, .falling-star, .sangeet-glow, .sangeet-mote, .lotus-layer-ol, .lotus-layer-or, .lotus-layer-il, .lotus-layer-ir, .lotus-layer-center, .pink-petal { animation: none; }
+      .seal-ring, .scroll-badge-ring, .scroll-badge-arrow, .butterfly-wrap, .butterfly-bob, .bf-wing-l, .bf-wing-r, .carnival-balloon-mover, .carnival-balloon-bob, .carnival-balloon-riser, .falling-star, .sangeet-glow, .sangeet-mote, .lotus-layer-ol, .lotus-layer-or, .lotus-layer-il, .lotus-layer-ir, .lotus-layer-center, .pink-petal, .pot-flower, .bf-bridge-layer * { animation: none; }
       .scroll-slide, .slide-text-layer, .slide-text-layer > * {
         opacity: 1;
         transform: none;
@@ -1836,44 +2198,3 @@
       }
       .hero-crest-stage { display: none; }
     }
-
-    /* COMPACT & NARROW PHONE SAFEGUARDS (iPhone SE, 320px-360px Androids, Zoomed Display) */
-    @media (max-width: 365px) {
-      .formal-invocation {
-        font-size: clamp(8.6px, calc(var(--frame-w) * 0.0255), 10.5px);
-      }
-      .formal-lineage-line {
-        font-size: clamp(8.2px, calc(var(--frame-w) * 0.024), 9.8px);
-      }
-      .sangeet-title {
-        font-size: clamp(15px, calc(var(--frame-w) * 0.044), 18px);
-      }
-      .sangeet-attire,
-      .sangeet-time,
-      .sangeet-dinner,
-      .sangeet-chovihar {
-        font-size: clamp(8.4px, calc(var(--frame-w) * 0.0235), 9.8px);
-      }
-      .event-title {
-        font-size: clamp(23px, calc(var(--frame-w) * 0.068), 28px);
-      }
-    }
-
-    @media (max-height: 670px) and (max-width: 519px) {
-      .scroll-badge {
-        width: 62px;
-        height: 62px;
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-      }
-      .rsvp-overlay {
-        top: 6%;
-        height: 52%;
-      }
-      .rsvp-controls {
-        gap: 6px;
-      }
-      .rsvp-btn {
-        height: 34px;
-      }
-    }
-
