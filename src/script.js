@@ -13,6 +13,7 @@
       let autoScrollActive = false;
       let isUserTouching = false;
       let isRsvpFocused = false;
+      let audioCtx = null;
       let unlockTimer = null;
       let crestHideTimer = null;
       let autoStartTimer = null;
@@ -293,6 +294,17 @@
         }, 9500);
       }
 
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && isOpen) {
+          syncFrameHeight();
+          if (!inviteFrame.classList.contains('is-showing-hero-text')) {
+            inviteFrame.classList.remove('is-showing-crest');
+            inviteFrame.classList.add('is-showing-hero-text', 'is-scrollable');
+          }
+          updateSlideVisibility();
+        }
+      });
+
       window.addEventListener('keydown', function (e) {
         if (!isOpen || isRsvpFocused) return;
         if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '].indexOf(e.key) !== -1) {
@@ -369,19 +381,15 @@
         });
       }
 
-      const getLocationBtn = document.getElementById('getLocationBtn');
       if (saveCalendarBtn) {
         saveCalendarBtn.addEventListener('click', pauseAutoScroll);
-      }
-      if (getLocationBtn) {
-        getLocationBtn.addEventListener('click', pauseAutoScroll);
       }
 
       const cdDaysEl = document.getElementById('cdDays');
       const cdHoursEl = document.getElementById('cdHours');
       const cdMinutesEl = document.getElementById('cdMinutes');
       const cdSecondsEl = document.getElementById('cdSeconds');
-      const WEDDING_TARGET_MS = new Date('2027-02-26T14:00:00+05:30').getTime();
+      const WEDDING_TARGET_MS = new Date('2027-02-27T09:30:00+05:30').getTime();
       let countdownIntervalId = null;
 
       function updateWeddingCountdown() {
@@ -408,13 +416,7 @@
           pauseAutoScroll();
           if (bgMusic && !bgMusic.paused) bgMusic.pause();
         } else if (isOpen) {
-          syncFrameHeight();
-          if (!inviteFrame.classList.contains('is-showing-hero-text')) {
-            inviteFrame.classList.remove('is-showing-crest');
-            inviteFrame.classList.add('is-showing-hero-text', 'is-scrollable');
-          }
-          updateSlideVisibility();
-          if (bgMusic && musicStarted && bgMusic.paused && !bgMusic.muted) {
+          if (bgMusic && musicStarted && bgMusic.paused) {
             const p = bgMusic.play();
             if (p && typeof p.catch === 'function') p.catch(function () {});
           }
@@ -425,10 +427,6 @@
         musicToggleBtn.addEventListener('click', function (e) {
           e.stopPropagation();
           bgMusic.muted = !bgMusic.muted;
-          if (!bgMusic.muted && musicStarted && bgMusic.paused) {
-            const p = bgMusic.play();
-            if (p && typeof p.catch === 'function') p.catch(function () {});
-          }
           musicToggleBtn.classList.toggle('is-muted', bgMusic.muted);
           musicToggleBtn.setAttribute('aria-pressed', bgMusic.muted ? 'true' : 'false');
           musicToggleBtn.setAttribute('aria-label', bgMusic.muted ? 'Unmute background music' : 'Mute background music');
