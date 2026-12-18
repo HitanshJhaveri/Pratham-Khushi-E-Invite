@@ -6,7 +6,7 @@
       const slides = Array.from(scrollContainer.querySelectorAll('.scroll-slide'));
 
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const AUTO_SCROLL_PX_PER_SEC = 50;
+      const AUTO_SCROLL_PX_PER_SEC = 62.5;
       const AUTO_RESUME_DELAY_MS = 1500;
 
       let isOpen = false;
